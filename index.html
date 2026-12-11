@@ -461,10 +461,12 @@ main .content>.page{box-sizing:border-box;padding:12px 16px}
   #personnel #staff38{flex:1;grid-auto-rows:1fr}
   main:has(#personnel:not(.hidden))>.footer{padding-block:5px}
 }
-@media(min-width:901px) and (max-height:820px){
-  #personnel .staffText140{padding-block:3px;gap:2px;font-size:12px}
+@media(min-width:901px) and (max-height:980px){
+  main .content>#personnel.page{padding-block:3px}
+  #personnel #staff38{gap:3px}
+  #personnel .staffText140{padding-block:2px;gap:1px;font-size:12px}
   #personnel .staffIdentity140{font-size:14px}
-  #personnel .staffActions :is(button,.staffEmployed){min-height:27px;padding-block:3px;font-size:12px}
+  #personnel .staffActions :is(button,.staffEmployed){min-height:27px;margin-top:0;padding-block:2px;font-size:12px}
 }
 @media(max-width:900px){
   .staffRow140{grid-template-columns:minmax(0,1fr);gap:4px}
