@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Used Car Tycoon – Version 1.0.48</title>
+<title>Used Car Tycoon – Version 1.0.49</title>
 <script>const UCT_VERSION=document.title.split(' ').pop();</script>
 <style>
 :root{--bg:#eef1f4;--panel:#fff;--ink:#17212b;--muted:#697785;--line:#dce2e8;--nav:#172635;--accent:#d28a32;--green:#18794e;--red:#b43d3d;--shadow:0 8px 24px rgba(20,35,50,.08)}
@@ -349,6 +349,14 @@ main .content .panel button:not(:disabled):hover{filter:brightness(1.08)}
 #dashboard .business101 .metric strong{font-size:clamp(15px,1.6vw,25px)!important}
 #dashboard>.panel:not(:has(.business101)){order:2;margin:0!important;padding:8px!important}
 #dashboard #events{max-height:100px;overflow:auto}
+@media(min-width:901px){
+  #dashboard:not(:has(>.lex59[open])){height:var(--dashboard-viewport,auto);min-height:320px;box-sizing:border-box}
+  #dashboard>.dashboardEvents{display:flex;flex-direction:column;flex:1 1 0;min-height:110px}
+  #dashboard>.cockpit131,#dashboard>.lex59{flex-shrink:0}
+  #dashboard #events{flex:1;min-height:0;max-height:none}
+  #dashboard:has(>.lex59[open]) #events{max-height:40vh}
+  #dashboard #events th{position:sticky;top:0;z-index:1}
+}
 #dashboard .lex59{order:3}
 @media(max-width:700px){#dashboard .business101{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboard>#hero128{height:180px}.stats128>div{font-size:10px}.stats128 strong{font-size:19px}}
 </style><style id="research131">
@@ -421,14 +429,14 @@ main .content>.page{box-sizing:border-box;padding:12px 16px}
 @media(max-width:900px){#hero128{height:170px!important}#hero128 .stats128{width:calc(100% - 20px)!important}main .content>.page{padding:8px}}
 </style><style id="fix140">#hero128{background-size:contain!important;background-position:center!important;background-color:#174536!important}.scene118 .startVersion108{display:block!important;position:absolute;bottom:8px;right:12px;z-index:20;margin:0!important;color:#fff4db!important;background:#102e26dd;padding:4px 8px;border-radius:4px;pointer-events:none}</style><style>#personnel>.panel{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}#personnel h2{color:#f5d69a!important;background:#174536!important}.content:has(>#personnel:not(.hidden))>#hero128{display:none!important}
 #personnel .panel>h2{margin:0 0 7px!important;padding:5px 10px!important}
-#personnel #staff38{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+#personnel #staff38{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 .staffRow140{display:grid;grid-template-columns:clamp(110px,16%,180px) minmax(0,1fr);gap:7px}
 .staffRole140,.staffTile140{border:1px solid #c6a86e;border-radius:8px;overflow:hidden}
 .staffRole140{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:7px;background:linear-gradient(#285445,#102e26);color:#f5d69a;padding:6px;overflow-wrap:anywhere}
 .staffRole140 svg{width:32px;height:32px;flex-shrink:0}
 .staffCandidates140{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0}
 .staffTile140{display:grid;grid-template-rows:auto 1fr;background:linear-gradient(120deg,#fff5d8,#f2d89e);color:#182e45}
-.staffFace140{position:relative;display:grid;place-items:center;height:clamp(64px,8vh,105px);overflow:hidden;background:radial-gradient(ellipse,#fff5dc,#ecd3a2)}
+.staffFace140{position:relative;display:grid;place-items:center;height:clamp(64px,7.8vh,105px);overflow:hidden;background:radial-gradient(ellipse,#fff5dc,#ecd3a2)}
 .staffFace140 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
 .staffFace140 img[hidden]{display:none}
 .staffFace140 span{font-size:24px;color:#a78b50}
@@ -502,7 +510,7 @@ main .content>.page{box-sizing:border-box;padding:12px 16px}
      <div class="metric instrument131"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 16 3l13 10v16H3z M8 29V15h16v14M8 20h16"/></svg><strong id="privateSlots40">0</strong><span>Private Stellplätze</span></div><div class="metric instrument131"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/></svg><strong id="mRep">50 / 100</strong><span>Händlerruf</span></div>
     </div></div>
     <input type="checkbox" id="dayConfirmSetting" hidden aria-hidden="true" tabindex="-1">
-    <div class="panel"><h2>Letzte Ereignisse</h2><div id="events" class="muted">Dein Händlerabenteuer beginnt. Viel Erfolg!</div></div>
+    <div class="panel dashboardEvents"><h2 id="eventsHeading">Letzte Ereignisse</h2><div id="events" class="muted" role="region" aria-labelledby="eventsHeading" tabindex="0">Dein Händlerabenteuer beginnt. Viel Erfolg!</div></div>
 <details class="panel lex59" id="lex59"><summary><strong>Fahrzeuglexikon</strong> · <span id="lexTotal59"></span></summary><p class="desktop98hide">Alle Fahrzeuge im Spiel – alphabetisch nach Hersteller und Modell. Basiswerte sind Richtwerte im Spiel.</p><div class="lexTools59"><input id="lexSearch59" placeholder="Marke, Modell oder Baureihe suchen …" aria-label="Fahrzeug suchen" oninput="lexRender59()"><select id="lexBrand59" aria-label="Hersteller" onchange="lexRender59()"></select></div><p id="lexCount59" aria-live="polite"></p><div id="lexResults59"></div></details>
    </div>
    <div id="market" class="page hidden">
@@ -570,7 +578,7 @@ function recordWealth(){state.wealth??=[];let point={day:state.day,value:state.c
 function drawWealth(){let el=document.getElementById('wealthChart');if(!el)return;let n=+document.getElementById('wealthRange').value,all=state.wealth||[],a=n?all.filter(p=>p.day>state.day-n):all;if(!a.length)return;let min=Math.min(...a.map(p=>p.value)),max=Math.max(...a.map(p=>p.value)),pad=Math.max(100,(max-min)*.12);min=Math.max(0,min-pad);max+=pad;let x=i=>85+i*585/Math.max(1,a.length-1),y=v=>220-(v-min)/(max-min)*180;let ticks=Array.from({length:5},(_,i)=>min+(max-min)*i/4);el.innerHTML=`<p>Aktuell: <b>${euro(state.cash+stockValue()+collectionValue41()-(state.debt||0))}</b> · Startvermögen: ${euro(state.startCash+(state.initialCapital??5000))}</p><svg viewBox="0 0 700 260" style="width:100%;height:auto" role="img" aria-label="Gesamtvermögen nach Geschäftstag">${ticks.map(v=>`<line x1="85" x2="670" y1="${y(v)}" y2="${y(v)}" stroke="#c9bda5"/><text x="78" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#34443c">${euro(v)}</text>`).join('')}<polyline points="${a.map((p,i)=>x(i)+','+y(p.value)).join(' ')}" fill="none" stroke="#28734c" stroke-width="3"/>${a.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.value)}" r="${a.length>90?1:3}" fill="#28734c"><title>Tag ${p.day}: ${euro(p.value)}</title></circle>`).join('')}${a.filter((p,i)=>i===0||i===a.length-1||i%Math.ceil(a.length/7)===0).map(p=>`<text x="${x(a.indexOf(p))}" y="240" font-size="11" text-anchor="middle" fill="#34443c">${p.day}</text>`).join('')}</svg><p class="muted">Geschäftstag · Aufzeichnung ab Tag ${all[0].day}. Keine rückwirkend erfundenen Werte.</p>`}
 
 function init(){wire();if(load())render();startScreen();}
-function addEvent(t){state.events.unshift("Spieltag "+state.day+": "+t);state.events=state.events.slice(0,8);}
+function addEvent(t){state.events.unshift("Spieltag "+state.day+": "+t);}
 function render(){document.getElementById("dayConfirmSetting").checked=!state.skipDayConfirm;document.getElementById("headerTotal").textContent=euro(state.cash+stockValue()+collectionValue41()-(state.debt||0));document.getElementById("headerCash").textContent=euro(state.cash);document.getElementById("headerStock").textContent=euro(stockValue());document.getElementById("headerDay").textContent=state.day;document.getElementById("mCash").textContent=euro(state.cash);document.getElementById("mCount").textContent=state.stock.length;document.getElementById("mValue").textContent=euro(stockValue());document.getElementById("mRep").textContent=state.reputation+" / 100";document.getElementById("mRep").title=repTitle(state.reputation);document.getElementById("fStart").textContent=euro(state.startCash);document.getElementById("fInitialCapital").textContent=euro(state.initialCapital??5000);document.getElementById("fBuys").textContent=euro(state.buys);document.getElementById("fSales").textContent=euro(state.sales);document.getElementById("fProfit").textContent=euro(state.profit);document.getElementById("stockCount").textContent=state.stock.length;document.getElementById("marketCount").textContent=state.market.length;document.getElementById("roundLabel").textContent="Spieltag "+state.day;document.getElementById("events").innerHTML='<table class="events101"><thead><tr><th scope="col">Spieltag</th><th scope="col">Ereignis</th></tr></thead><tbody>'+state.events.map(x=>{const m=String(x).match(/^Spieltag (\d+):\s*(.*)$/s);return '<tr><td>'+esc(m?m[1]:'–')+'</td><td>'+esc(m?m[2]:x)+'</td></tr>'}).join('')+'</tbody></table>';renderMarket();renderStock();recordWealth();drawWealth();save();if(!storageOK)document.getElementById("welcomeText").textContent="Hinweis: Browser-Speicher nicht verfügbar. Spielstand bleibt nur während dieser Sitzung erhalten.";}
 function stockValue(){return state.stock.reduce((s,c)=>s+Math.max(100,c.value-c.repair*1.25),0);}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -1106,4 +1114,20 @@ init();
 </script>
 <script>(()=>{const b=document.getElementById('careerBanner75'),h=document.querySelector('body>header'),q=matchMedia('(min-width:851px) and (hover:hover) and (pointer:fine)');function place(){if(q.matches)h.after(b);else h.before(b)}place();q.addEventListener('change',place)})();</script>
 <script>(()=>{const b=document.getElementById('careerBanner75');let ticket=0;function sync(){const n=Math.max(1,Math.min(5,Number(b.dataset.tier)||1)),t=++ticket,url='./dealer_stage_'+n+'.jpg',img=new Image();img.onload=()=>{if(t!==ticket)return;b.style.setProperty('--stageImage','url("'+url+'")');b.classList.add('panorama100')};img.onerror=()=>{if(t===ticket)b.classList.remove('panorama100')};img.src=url}sync();new MutationObserver(sync).observe(b,{attributes:true,attributeFilter:['data-tier']})})();</script>
+<script>
+(()=>{
+  const dashboard=document.getElementById('dashboard');
+  const fitDashboard=()=>{
+    if(dashboard.classList.contains('hidden'))return;
+    const top=dashboard.getBoundingClientRect().top+window.scrollY;
+    dashboard.style.setProperty('--dashboard-viewport',Math.max(0,window.innerHeight-top)+'px');
+  };
+  const observer=new ResizeObserver(()=>requestAnimationFrame(fitDashboard));
+  for(const element of [dashboard,document.querySelector('body>header'),document.getElementById('hero128')]){
+    observer.observe(element);
+  }
+  window.addEventListener('resize',fitDashboard);
+  fitDashboard();
+})();
+</script>
 <script>document.querySelectorAll('[data-uct-version]').forEach(el=>el.textContent='V '+UCT_VERSION)</script></body></html>
