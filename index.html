@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Used Car Tycoon – Version 1.0.49</title>
+<title>Used Car Tycoon – Version 1.0.50</title>
 <script>const UCT_VERSION=document.title.split(' ').pop();</script>
 <style>
 :root{--bg:#eef1f4;--panel:#fff;--ink:#17212b;--muted:#697785;--line:#dce2e8;--nav:#172635;--accent:#d28a32;--green:#18794e;--red:#b43d3d;--shadow:0 8px 24px rgba(20,35,50,.08)}
@@ -427,7 +427,12 @@ main .content>.page{box-sizing:border-box;padding:12px 16px}
 .content:has(#dashboard:not(.hidden)) #hero128 .stats128{display:grid!important}
 @media(min-width:901px){main>.layout{gap:0!important;align-items:start!important}.layout>.sidebar{top:0!important;align-self:start!important;scrollbar-gutter:stable}}
 @media(max-width:900px){#hero128{height:170px!important}#hero128 .stats128{width:calc(100% - 20px)!important}main .content>.page{padding:8px}}
-</style><style id="fix140">#hero128{background-size:contain!important;background-position:center!important;background-color:#174536!important}.scene118 .startVersion108{display:block!important;position:absolute;bottom:8px;right:12px;z-index:20;margin:0!important;color:#fff4db!important;background:#102e26dd;padding:4px 8px;border-radius:4px;pointer-events:none}</style><style>#personnel>.panel{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}#personnel h2{color:#f5d69a!important;background:#174536!important}.content:has(>#personnel:not(.hidden))>#hero128{display:none!important}
+</style><style id="fix140">#hero128{background-size:contain!important;background-position:center!important;background-color:#174536!important}.scene118 .startVersion108{display:block!important;position:absolute;bottom:8px;right:12px;z-index:20;margin:0!important;color:#fff4db!important;background:#102e26dd;padding:4px 8px;border-radius:4px;pointer-events:none}</style><style>#personnel>.panel{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}#personnel h2{color:#f5d69a!important;background:#174536!important}#hero128 .personnelStatus{display:none}
+.content:has(>#personnel:not(.hidden))>#hero128{height:clamp(54px,9dvh,100px)!important;flex:none}
+.content:has(>#personnel:not(.hidden)) #hero128 .personnelStatus{display:block;max-width:60%;padding:4px 10px}
+.personnelStatus b{font-size:clamp(11px,1.05vw,16px);line-height:1.15}
+.personnelStatus span{justify-content:center;gap:3px;font-size:clamp(13px,1.5vw,23px)}
+.sceneCanvas118>img{clip-path:inset(0 0 5% 0)}
 #personnel .panel>h2{margin:0 0 7px!important;padding:5px 10px!important}
 #personnel #staff38{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 .staffRow140{display:grid;grid-template-columns:clamp(110px,16%,180px) minmax(0,1fr);gap:7px}
@@ -435,24 +440,40 @@ main .content>.page{box-sizing:border-box;padding:12px 16px}
 .staffRole140{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:7px;background:linear-gradient(#285445,#102e26);color:#f5d69a;padding:6px;overflow-wrap:anywhere}
 .staffRole140 svg{width:32px;height:32px;flex-shrink:0}
 .staffCandidates140{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0}
-.staffTile140{display:grid;grid-template-rows:auto 1fr;background:linear-gradient(120deg,#fff5d8,#f2d89e);color:#182e45}
-.staffFace140{position:relative;display:grid;place-items:center;height:clamp(64px,7.8vh,105px);overflow:hidden;background:radial-gradient(ellipse,#fff5dc,#ecd3a2)}
-.staffFace140 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+.staffTile140{display:grid;grid-template-columns:clamp(72px,34%,138px) minmax(0,1fr);background:#dcebc9;color:#17392c}
+.staffFace140{position:relative;display:grid;place-items:center;overflow:hidden;background:#f5e4bd}
+.staffFace140 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
 .staffFace140 img[hidden]{display:none}
 .staffFace140 span{font-size:24px;color:#a78b50}
-.staffText140{display:grid;grid-template-rows:1fr auto auto;justify-items:center;align-items:center;gap:2px;min-width:0;padding:4px;text-align:center;font-size:13px;line-height:1.15;overflow-wrap:anywhere}
-.staffIdentity140{font-weight:bold}
+.staffText140{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;min-width:0;padding:7px clamp(8px,1vw,18px);font-size:13px;line-height:1.2;overflow-wrap:anywhere}
+.staffIdentity140{font-size:clamp(14px,1.1vw,18px);font-weight:750}
 .staffAge140{white-space:nowrap}
-.staffText140 button{background:#174536!important;color:#fff4db!important;border:1px solid #b99a61!important;padding:3px 12px;margin:0;font-size:12px;min-height:24px}
-.active140{border-color:#408735;box-shadow:inset 0 0 0 1px #408735}
-.staffHired140{position:absolute;z-index:2;top:3px;right:3px;border-radius:4px;padding:2px 4px;background:#174536;color:white;font-size:10px}
-@media(max-width:620px){
-  .staffRow140{grid-template-columns:minmax(58px,19%) minmax(0,1fr);gap:4px}
-  .staffRole140{font-size:11px;padding:3px}
+.staffPay140{color:#34533f}
+.staffText140 button{background:#174536!important;color:#fff4db!important;border:1px solid #b99a61!important;padding:5px 16px;margin:2px 0 0;font-size:13px;min-height:32px;max-width:100%}
+.active140{border-color:#408735}
+.staffHired140{color:#174536;font-weight:700}
+@media(min-width:901px){
+  body:has(#personnel:not(.hidden)){display:flex;flex-direction:column;min-height:100dvh}
+  body:has(#personnel:not(.hidden))>main{display:flex;flex-direction:column;flex:1}
+  main:has(#personnel:not(.hidden)) .layout{flex:1;align-items:stretch!important}
+  .content:has(>#personnel:not(.hidden)),#personnel:not(.hidden),#personnel>.panel{display:flex;flex-direction:column;flex:1}
+  #personnel #staff38{flex:1;grid-auto-rows:1fr}
+  main:has(#personnel:not(.hidden))>.footer{padding-block:5px}
+}
+@media(min-width:901px) and (max-height:820px){
+  .content:has(>#personnel:not(.hidden))>#hero128{height:54px!important}
+  #personnel .staffText140{padding-block:3px;gap:2px;font-size:12px}
+  #personnel .staffIdentity140{font-size:14px}
+  #personnel .staffText140 button{min-height:27px;padding-block:3px}
+}
+@media(max-width:900px){
+  .staffRow140{grid-template-columns:minmax(0,1fr);gap:4px}
+  .staffRole140{flex-direction:row;justify-content:flex-start;padding:6px 10px}
   .staffRole140 svg{width:22px;height:22px}
-  .staffCandidates140{gap:3px}
-  .staffText140{font-size:11px;padding:3px}
-  .staffText140 button{width:100%;padding-inline:1px;font-size:11px;min-height:32px}
+}
+@media(max-width:620px){
+  .staffCandidates140{grid-template-columns:minmax(0,1fr);gap:4px}
+  .staffText140 button{min-height:36px}
 }
 </style><style id="research141">#research.page{padding:0!important}#research>.research90{padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}#research>.research90>h2{display:none!important}#research90{width:100%;margin:0!important;padding:0!important}.researchScene141{position:relative;width:100%;aspect-ratio:1500/768;overflow:hidden}.researchScene141>img{display:block;width:100%;height:100%;object-fit:contain}.researchHot141{position:absolute!important;background:transparent!important;border:2px solid transparent!important;box-shadow:none!important;padding:0!important;border-radius:12px!important;cursor:pointer;display:flex;align-items:center;justify-content:center}.researchHot141:hover,.researchHot141:focus-visible{background:#e8c77d33!important;border-color:#e8c77d!important}.researchHot141 span{background:#174536ed;color:#fff4db;border:1px solid #c6a86e;border-radius:5px;padding:4px 8px;font-size:clamp(10px,1.3vw,18px);box-shadow:0 2px 6px #0007}.tires141{left:0;top:61%;width:12%;height:39%}.rust141{left:19%;top:52%;width:19%;height:12%}.motor141{left:14%;top:44%;width:25%;height:9%}.researchDialog141 .researchCard90{display:flex;flex-direction:column;gap:6px}.researchDialog141>.secondary{width:100%}</style><style id="research142">.researchScene141 .tires141{left:22%;top:55.5%;width:12.5%;height:22%;border-radius:50%!important}.researchScene141 .rust141{left:34.5%;top:65%;width:31%;height:5.7%;border-radius:5px!important}.researchHot141 .researchLabel142{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:4px 7px}.researchProgress142{display:inline-flex;gap:3px;align-items:center}.researchProgress142 i{display:block;width:clamp(7px,0.8vw,13px);height:clamp(7px,0.8vw,13px);background:#777d79;border:1px solid #aeb3ae;border-radius:2px;box-sizing:border-box}.researchProgress142 i.done142{background:#8dff38;border-color:#c3ff8c;box-shadow:0 0 4px #8dff38}.researchSteps92 i.done92{background:#8dff38!important}</style><style>header .brand .version100{display:block!important;font-weight:700;color:white}.scene118 .startVersion108{background:#102e24ed!important;color:white!important;padding:4px 9px!important;border-radius:6px;font-size:13px!important}.researchScene141 .researchProgress142 i{min-width:9px;min-height:9px;border-color:#fff}</style><style>
 #research .researchHot141 .researchLabel142{background:linear-gradient(#1477df,#06449e)!important;color:white!important;border:2px solid #bde6ff!important;box-shadow:0 2px 6px #001937bb,inset 0 1px #ffffff66;font-weight:bold}
@@ -502,7 +523,7 @@ main .content>.page{box-sizing:border-box;padding:12px 16px}
    <button id="ranking130" class="navbtn" onclick="ranking51()" hidden><svg class="nav127icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h10v7a5 5 0 0 1-10 0z M7 5H3v3a4 4 0 0 0 4 4 M17 5h4v3a4 4 0 0 1-4 4 M12 15v5 M7 21h10"/></svg>Rangliste</button><button class="navbtn" onclick="startScreen()"><svg class="nav127icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg>Hauptmenü</button>
   </aside>
   <section class="content">
-   <div id="hero128"><div class="stats128"></div></div><div id="dashboard" class="page">
+   <div id="hero128"><div class="stats128"></div><div class="dealerStars132 personnelStatus"></div></div><div id="dashboard" class="page">
     <div class="panel cockpit131"><div class="grid business101">
      <div class="metric instrument131"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="26" height="19" rx="3"/><path d="M3 11h26M20 17h5"/></svg><strong id="mCash">–</strong><span>Liquidität</span></div>
      <div class="metric instrument131"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 16 4-9h16l4 9v9H4z M4 16h24M8 21h3m10 0h3M7 25v3m18-3v3"/></svg><strong id="mCount">0</strong><span>Fahrzeuge im Bestand</span></div>
@@ -1042,7 +1063,9 @@ function finish128(){config51={names:names128.slice(0,count128).map((n,i)=>n.tri
 function launch128(){launch51();session51.players.forEach((p,i)=>p.character128=choices128[i]);state=session51.players[0];save();render();showPage('dashboard');}
 const resume128=resume51;resume51=function(){resume128();showPage('dashboard');};
 const start128=startScreen;startScreen=function(){start128();const m=document.querySelector('.fullscreen112');if(m)m.addEventListener('click',e=>{if(e.target.closest('.new112,.fresh118')){e.preventDefault();e.stopImmediatePropagation();setup128();}},true);};
-const render128=render;render=function(){render128();if(!state||building51)return;const c=state.character128||1,src='./character_'+c+'.png';const brand=document.querySelector('.brand127');if(brand)brand.innerHTML='<img class="portrait128" src="'+src+'" alt="Dein Charakter">';const hero=document.getElementById('hero128');if(hero){hero.style.backgroundImage='url("./dealer_stage_'+Math.max(1,Math.min(5,Number(document.getElementById('careerBanner75').dataset.tier)||1))+'.jpg")';hero.querySelector('.stats128').innerHTML=[['Fahrzeuge im Bestand',state.stock.length,'stock'],['Offene Kundenangebote',state.stock.filter(c=>c.offer?.day===state.day&&!c.offer.closed).length,'stock'],['Angebote zum Ankauf',state.market.length,'market']].map(([l,v,p])=>'<div><button class="quick135" onclick="showPage(\''+p+'\')"><span>'+l+'</span><strong>'+v+'</strong></button></div>').join('');}};
+const render128=render;render=function(){render128();if(!state||building51)return;const c=state.character128||1,src='./character_'+c+'.png';const brand=document.querySelector('.brand127');if(brand)brand.innerHTML='<img class="portrait128" src="'+src+'" alt="Dein Charakter">';const hero=document.getElementById('hero128');if(hero){const tier=Math.max(1,Math.min(5,status73(state)));
+hero.style.backgroundImage='url("./dealer_stage_'+tier+'.jpg")';
+hero.querySelector('.personnelStatus').innerHTML=`<b>${statusTitles73[tier-1]}</b><span role="img" aria-label="${tier} von 5 Sternen">${Array.from({length:5},(_,i)=>`<i class="${i<tier?'lit132':''}" aria-hidden="true">★</i>`).join('')}</span>`;hero.querySelector('.stats128').innerHTML=[['Fahrzeuge im Bestand',state.stock.length,'stock'],['Offene Kundenangebote',state.stock.filter(c=>c.offer?.day===state.day&&!c.offer.closed).length,'stock'],['Angebote zum Ankauf',state.market.length,'market']].map(([l,v,p])=>'<div><button class="quick135" onclick="showPage(\''+p+'\')"><span>'+l+'</span><strong>'+v+'</strong></button></div>').join('');}};
 
 const render130=render;render=function(){render130();if(!state||building51)return;document.getElementById('ranking130').hidden=!(session51?.players?.length>1);};
 const start133=startScreen;startScreen=function(){start133();const m=document.querySelector('.fullscreen112')||document.querySelector('.startmodal');if(m)m.appendChild(audioButton);};
@@ -1075,11 +1098,11 @@ renderStaff38=function(){
         <div class="staffFace140">
           <img src="${staffImages141['staff_'+portrait+'.webp']}" onerror="this.hidden=true" alt="">
           <span aria-hidden="true">♟</span>
-          ${active?'<small class="staffHired140">✓ Eingestellt</small>':''}
         </div>
         <div class="staffText140">
           <div class="staffIdentity140">${esc(name)}${identity>=0?` <span class="staffAge140">(${staffAges137[identity]})</span>`:''}</div>
-          <span>${grade}</span>
+          <span>${grade}${active?' <small class="staffHired140">· Eingestellt</small>':''}</span>
+          <span class="staffPay140">${euro(role[1][l])} Mindestlohn / Woche</span>
           <button onclick="staffDetails140('${r}',${l})" aria-label="Details zu ${esc(name)}">Details</button>
         </div>
       </article>`;
