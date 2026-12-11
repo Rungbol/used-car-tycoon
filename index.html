@@ -365,7 +365,17 @@ body:has(#research:not(.hidden)) #careerBanner75{display:none!important}
 #research .researchCard90 input[type=range]{margin:4px 0!important}
 #research .researchCard90 button{padding:8px 5px!important}
 }
-</style><style id="lex132">.brandGrid132{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:9px}.brandTile132{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:110px;background:linear-gradient(#fff9eb,#e9d8b2)!important;color:#182e45!important;border:1px solid #c6a86e!important;border-radius:10px!important;padding:8px!important;gap:4px}.brandTile132[aria-expanded=true]{background:linear-gradient(#e9c779,#b98e40)!important;box-shadow:0 0 0 2px #174536}.brandTile132 img,.brandFallback132{width:64px;height:54px;object-fit:contain}.brandFallback132{font-size:23px;font-weight:800;border:2px solid #c6a86e;border-radius:50%;background:#174536;color:#fff4db;align-content:center;text-align:center}.brandTile132 strong{font-size:17px}.brandTile132 small{font-size:12px}#brandCars132{grid-column:1/-1}#brandCars132:empty{display:none}.lex59 summary{background:#174536!important;border:1px solid #c6a86e}</style></head>
+</style><style id="lex132">.brandGrid132{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:9px}.brandTile132{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:110px;background:linear-gradient(#fff9eb,#e9d8b2)!important;color:#182e45!important;border:1px solid #c6a86e!important;border-radius:10px!important;padding:8px!important;gap:4px}.brandTile132[aria-expanded=true]{background:linear-gradient(#e9c779,#b98e40)!important;box-shadow:0 0 0 2px #174536}.brandTile132 img,.brandFallback132{width:64px;height:54px;object-fit:contain}.brandFallback132{font-size:23px;font-weight:800;border:2px solid #c6a86e;border-radius:50%;background:#174536;color:#fff4db;align-content:center;text-align:center}.brandTile132 strong{font-size:17px}.brandTile132 small{font-size:12px}#brandCars132{grid-column:1/-1}#brandCars132:empty{display:none}.lex59 summary{background:#174536!important;border:1px solid #c6a86e}</style><style id="instruments131">
+#dashboard>.cockpit131{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#dashboard .business101{gap:9px;grid-template-columns:1.35fr 1fr 1.35fr 1fr 1fr}
+#dashboard .business101 .instrument131{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;min-height:112px!important;padding:13px 10px 12px!important;overflow:hidden;background:radial-gradient(ellipse at 10% 0%,#38664e,#103b2e 80%)!important;border:1px solid #d5b36c!important;border-radius:12px!important;box-shadow:inset 0 1px 2px #f7d99a66,0 4px 8px #0005!important}
+#dashboard .instrument131 svg{width:26px;height:26px;color:#e8c77d;margin-bottom:3px}
+#dashboard .business101 .instrument131 strong{position:relative;color:#fff4db!important;font-family:"Barlow Condensed","Barlow",sans-serif;font-size:clamp(23px,2.4vw,39px)!important;font-weight:700;line-height:1.05;letter-spacing:-.02em;white-space:normal;text-shadow:0 2px 3px #0005}
+#dashboard .instrument131 span{color:#e4d7b8!important;font-size:13px;font-weight:600;line-height:1.15}
+#dashboard .business101 .instrument131:first-child{background:linear-gradient(145deg,#f7e5b4,#c79a48)!important;border-color:#ffe4a3!important}
+#dashboard .business101 .instrument131:first-child strong,#dashboard .instrument131:first-child span,#dashboard .instrument131:first-child svg{color:#123d30!important;text-shadow:none}
+@media(max-width:850px){#dashboard .business101{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboard .business101 .instrument131:first-child{grid-column:span 2}#dashboard .business101 .instrument131{min-height:85px!important}#dashboard .business101 .instrument131 strong{font-size:30px!important}}
+</style></head>
 <body>
 <header>
  <div class="brand"><img class="logo100" src="./uct_logo.png" alt="Used Car Tycoon – Vom Hinterhofhändler zum Automobilimperium!"><span class="version100">V 1.0.32</span></div>
@@ -388,11 +398,11 @@ body:has(#research:not(.hidden)) #careerBanner75{display:none!important}
   </aside>
   <section class="content">
    <div id="dashboard" class="page"><div id="hero128"><img alt="Dein Händler"><div class="stats128"></div></div>
-    <div class="panel"><h2>Dein Betrieb</h2><div class="grid business101">
-     <div class="metric"><span>Liquidität</span><strong id="mCash">–</strong></div>
-     <div class="metric"><span>Fahrzeuge im Bestand</span><strong id="mCount">0</strong></div>
-     <div class="metric"><span>Geschätzter Fuhrparkwert</span><strong id="mValue">–</strong></div>
-     <div class="metric"><span>Private Stellplätze</span><strong id="privateSlots40">0</strong></div><div class="metric"><span>Händlerruf</span><strong id="mRep">50 / 100</strong></div>
+    <div class="panel cockpit131"><div class="grid business101">
+     <div class="metric instrument131"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="26" height="19" rx="3"/><path d="M3 11h26M20 17h5"/></svg><strong id="mCash">–</strong><span>Liquidität</span></div>
+     <div class="metric instrument131"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 16 4-9h16l4 9v9H4z M4 16h24M8 21h3m10 0h3M7 25v3m18-3v3"/></svg><strong id="mCount">0</strong><span>Fahrzeuge im Bestand</span></div>
+     <div class="metric instrument131"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 26V5m0 21h25M8 20l7-7 5 4 9-11m-7 0h7v7"/></svg><strong id="mValue">–</strong><span>Geschätzter Fuhrparkwert</span></div>
+     <div class="metric instrument131"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 16 3l13 10v16H3z M8 29V15h16v14M8 20h16"/></svg><strong id="privateSlots40">0</strong><span>Private Stellplätze</span></div><div class="metric instrument131"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/></svg><strong id="mRep">50 / 100</strong><span>Händlerruf</span></div>
     </div></div>
     <input type="checkbox" id="dayConfirmSetting" hidden aria-hidden="true" tabindex="-1">
     <div class="panel"><h2>Letzte Ereignisse</h2><div id="events" class="muted">Dein Händlerabenteuer beginnt. Viel Erfolg!</div></div>
