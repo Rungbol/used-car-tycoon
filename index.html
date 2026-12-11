@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Used Car Tycoon – Version 1.0.50</title>
+<title>Used Car Tycoon – Version 1.0.51</title>
 <script>const UCT_VERSION=document.title.split(' ').pop();</script>
 <style>
 :root{--bg:#eef1f4;--panel:#fff;--ink:#17212b;--muted:#697785;--line:#dce2e8;--nav:#172635;--accent:#d28a32;--green:#18794e;--red:#b43d3d;--shadow:0 8px 24px rgba(20,35,50,.08)}
@@ -427,12 +427,7 @@ main .content>.page{box-sizing:border-box;padding:12px 16px}
 .content:has(#dashboard:not(.hidden)) #hero128 .stats128{display:grid!important}
 @media(min-width:901px){main>.layout{gap:0!important;align-items:start!important}.layout>.sidebar{top:0!important;align-self:start!important;scrollbar-gutter:stable}}
 @media(max-width:900px){#hero128{height:170px!important}#hero128 .stats128{width:calc(100% - 20px)!important}main .content>.page{padding:8px}}
-</style><style id="fix140">#hero128{background-size:contain!important;background-position:center!important;background-color:#174536!important}.scene118 .startVersion108{display:block!important;position:absolute;bottom:8px;right:12px;z-index:20;margin:0!important;color:#fff4db!important;background:#102e26dd;padding:4px 8px;border-radius:4px;pointer-events:none}</style><style>#personnel>.panel{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}#personnel h2{color:#f5d69a!important;background:#174536!important}#hero128 .personnelStatus{display:none}
-.content:has(>#personnel:not(.hidden))>#hero128{height:clamp(54px,9dvh,100px)!important;flex:none}
-.content:has(>#personnel:not(.hidden)) #hero128 .personnelStatus{display:block;max-width:60%;padding:4px 10px}
-.personnelStatus b{font-size:clamp(11px,1.05vw,16px);line-height:1.15}
-.personnelStatus span{justify-content:center;gap:3px;font-size:clamp(13px,1.5vw,23px)}
-.sceneCanvas118>img{clip-path:inset(0 0 5% 0)}
+</style><style id="fix140">#hero128{background-size:contain!important;background-position:center!important;background-color:#174536!important}.scene118 .startVersion108{display:block!important;position:absolute;bottom:8px;right:12px;z-index:20;margin:0!important;color:#fff4db!important;background:#102e26dd;padding:4px 8px;border-radius:4px;pointer-events:none}</style><style>#personnel>.panel{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}#personnel h2{color:#f5d69a!important;background:#174536!important}.sceneCanvas118>img{clip-path:inset(0 0 5% 0)}
 #personnel .panel>h2{margin:0 0 7px!important;padding:5px 10px!important}
 #personnel #staff38{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 .staffRow140{display:grid;grid-template-columns:clamp(110px,16%,180px) minmax(0,1fr);gap:7px}
@@ -451,7 +446,13 @@ main .content>.page{box-sizing:border-box;padding:12px 16px}
 .staffPay140{color:#34533f}
 .staffText140 button{background:#174536!important;color:#fff4db!important;border:1px solid #b99a61!important;padding:5px 16px;margin:2px 0 0;font-size:13px;min-height:32px;max-width:100%}
 .active140{border-color:#408735}
-.staffHired140{color:#174536;font-weight:700}
+.staffActions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 5px;width:100%;margin-top:auto}
+.staffActions button{padding-inline:7px}
+.staffActions .staffHire,.staffEmployed{display:inline-flex;align-items:center;justify-content:center;gap:4px;box-sizing:border-box;min-height:32px;margin:2px 0 0 auto;padding:4px clamp(5px,.7vw,12px);border:1px solid #347738;border-radius:6px;font-size:13px;font-weight:750}
+.staffActions .staffHire{background:#286d38!important;color:#fff4db!important}
+.staffActions .staffHire:disabled{background:#c5d5b9!important;color:#34533f!important;border-color:#83987c!important;opacity:1;cursor:default}
+.staffEmployed{background:#a9d88b;color:#17392c}
+.staffActions svg{width:15px;height:15px;flex-shrink:0}
 @media(min-width:901px){
   body:has(#personnel:not(.hidden)){display:flex;flex-direction:column;min-height:100dvh}
   body:has(#personnel:not(.hidden))>main{display:flex;flex-direction:column;flex:1}
@@ -461,10 +462,9 @@ main .content>.page{box-sizing:border-box;padding:12px 16px}
   main:has(#personnel:not(.hidden))>.footer{padding-block:5px}
 }
 @media(min-width:901px) and (max-height:820px){
-  .content:has(>#personnel:not(.hidden))>#hero128{height:54px!important}
   #personnel .staffText140{padding-block:3px;gap:2px;font-size:12px}
   #personnel .staffIdentity140{font-size:14px}
-  #personnel .staffText140 button{min-height:27px;padding-block:3px}
+  #personnel .staffActions :is(button,.staffEmployed){min-height:27px;padding-block:3px;font-size:12px}
 }
 @media(max-width:900px){
   .staffRow140{grid-template-columns:minmax(0,1fr);gap:4px}
@@ -523,7 +523,7 @@ main .content>.page{box-sizing:border-box;padding:12px 16px}
    <button id="ranking130" class="navbtn" onclick="ranking51()" hidden><svg class="nav127icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h10v7a5 5 0 0 1-10 0z M7 5H3v3a4 4 0 0 0 4 4 M17 5h4v3a4 4 0 0 1-4 4 M12 15v5 M7 21h10"/></svg>Rangliste</button><button class="navbtn" onclick="startScreen()"><svg class="nav127icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg>Hauptmenü</button>
   </aside>
   <section class="content">
-   <div id="hero128"><div class="stats128"></div><div class="dealerStars132 personnelStatus"></div></div><div id="dashboard" class="page">
+   <div id="hero128"><div class="stats128"></div></div><div id="dashboard" class="page">
     <div class="panel cockpit131"><div class="grid business101">
      <div class="metric instrument131"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="26" height="19" rx="3"/><path d="M3 11h26M20 17h5"/></svg><strong id="mCash">–</strong><span>Liquidität</span></div>
      <div class="metric instrument131"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 16 4-9h16l4 9v9H4z M4 16h24M8 21h3m10 0h3M7 25v3m18-3v3"/></svg><strong id="mCount">0</strong><span>Fahrzeuge im Bestand</span></div>
@@ -1063,9 +1063,7 @@ function finish128(){config51={names:names128.slice(0,count128).map((n,i)=>n.tri
 function launch128(){launch51();session51.players.forEach((p,i)=>p.character128=choices128[i]);state=session51.players[0];save();render();showPage('dashboard');}
 const resume128=resume51;resume51=function(){resume128();showPage('dashboard');};
 const start128=startScreen;startScreen=function(){start128();const m=document.querySelector('.fullscreen112');if(m)m.addEventListener('click',e=>{if(e.target.closest('.new112,.fresh118')){e.preventDefault();e.stopImmediatePropagation();setup128();}},true);};
-const render128=render;render=function(){render128();if(!state||building51)return;const c=state.character128||1,src='./character_'+c+'.png';const brand=document.querySelector('.brand127');if(brand)brand.innerHTML='<img class="portrait128" src="'+src+'" alt="Dein Charakter">';const hero=document.getElementById('hero128');if(hero){const tier=Math.max(1,Math.min(5,status73(state)));
-hero.style.backgroundImage='url("./dealer_stage_'+tier+'.jpg")';
-hero.querySelector('.personnelStatus').innerHTML=`<b>${statusTitles73[tier-1]}</b><span role="img" aria-label="${tier} von 5 Sternen">${Array.from({length:5},(_,i)=>`<i class="${i<tier?'lit132':''}" aria-hidden="true">★</i>`).join('')}</span>`;hero.querySelector('.stats128').innerHTML=[['Fahrzeuge im Bestand',state.stock.length,'stock'],['Offene Kundenangebote',state.stock.filter(c=>c.offer?.day===state.day&&!c.offer.closed).length,'stock'],['Angebote zum Ankauf',state.market.length,'market']].map(([l,v,p])=>'<div><button class="quick135" onclick="showPage(\''+p+'\')"><span>'+l+'</span><strong>'+v+'</strong></button></div>').join('');}};
+const render128=render;render=function(){render128();if(!state||building51)return;const c=state.character128||1,src='./character_'+c+'.png';const brand=document.querySelector('.brand127');if(brand)brand.innerHTML='<img class="portrait128" src="'+src+'" alt="Dein Charakter">';const hero=document.getElementById('hero128');if(hero){hero.style.backgroundImage='url("./dealer_stage_'+Math.max(1,Math.min(5,status73(state)))+'.jpg")';hero.querySelector('.stats128').innerHTML=[['Fahrzeuge im Bestand',state.stock.length,'stock'],['Offene Kundenangebote',state.stock.filter(c=>c.offer?.day===state.day&&!c.offer.closed).length,'stock'],['Angebote zum Ankauf',state.market.length,'market']].map(([l,v,p])=>'<div><button class="quick135" onclick="showPage(\''+p+'\')"><span>'+l+'</span><strong>'+v+'</strong></button></div>').join('');}};
 
 const render130=render;render=function(){render130();if(!state||building51)return;document.getElementById('ranking130').hidden=!(session51?.players?.length>1);};
 const start133=startScreen;startScreen=function(){start133();const m=document.querySelector('.fullscreen112')||document.querySelector('.startmodal');if(m)m.appendChild(audioButton);};
@@ -1084,6 +1082,7 @@ const staffImages141={"staff_1.webp":"data:image/webp;base64,UklGRnYnAABXRUJQVlA
 const staffIcons140=['<rect x="7" y="5" width="18" height="24" rx="3"/><path d="M12 5V2h8v3M10 19l2-6h8l2 6v5H10z"/>','<circle cx="13" cy="12" r="9"/><path d="m20 19 9 10"/>','<path d="m2 13 7-7 7 4 5-4 9 9-9 10-5-3-4 2L2 13zM9 6l7 4-5 5 4 3 6-5"/>','<path d="m5 28 23-23M4 4l8 3 2 7-7-2zM20 20l8 8M23 3l-5 5 6 6 5-5"/>','<circle cx="10" cy="10" r="7"/><path d="m15 15 13 13 3-3-4-4-3 3-4-4"/>'];
 function staffDetails140(r,l){const e=state.staff38[r],active=e?.level===l,role=roles38[r],idx=Object.keys(roles38).indexOf(r)*3+l;modal('<h2>'+esc(active?e.name:staffNames137[idx])+'</h2><p>'+role[0]+' · '+grades38[l]+'</p><p>Händlerruf: '+[60,70,90][l]+'</p><p>Mindestlohn: '+euro(role[1][l])+' / Woche</p><p>Gewinnbeteiligung: '+[0.5,1,1.5][l]+' % (falls höher)</p><p>Vorteil: '+benefit38(r,l)+'</p><button class="secondary" onclick="closeCard()">Schließen</button> '+(active?'<button onclick="fire38(\''+r+'\')">Entlassen</button> '+(l<2?'<button '+(l+1>maxGrade38()||state.day-e.since<(l===0?28:56)?'disabled':'')+' onclick="closeCard();promote38(\''+r+'\')">Befördern</button>':''):'<button class="primary" '+(e||l>maxGrade38()?'disabled':'')+' onclick="closeCard();hire38(\''+r+'\','+l+')">Einstellen</button>'));}
 const baseStaff140=renderStaff38;
+const staffBriefcase='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 13h18m-9-1v3"/></svg>';
 const staffPortraitOrder140=[1,2,3,5,4,6,7,9,8,10,11,12,13,14,15];
 renderStaff38=function(){
   baseStaff140();
@@ -1092,6 +1091,10 @@ renderStaff38=function(){
     const cards=grades38.map((grade,l)=>{
       const idx=i*3+l,active=employee?.level===l;
       const name=active?employee.name:staffNames137[idx];
+      const hiringBlock=employee?'Diese Stelle ist bereits besetzt.':l>maxGrade38()?'Benötigter Händlerruf: '+[60,70,90][l]:'';
+      const hiringAction=active
+        ? `<span class="staffEmployed">${staffBriefcase} Eingestellt</span>`
+        : `<button type="button" class="staffHire" ${hiringBlock?`disabled title="${hiringBlock}"`:''} onclick="hire38('${r}',${l})" aria-label="${esc(name)} einstellen">${staffBriefcase} Einstellen</button>`;
       const identity=staffNames137.indexOf(name);
       const portrait=identity>=0?staffPortraitOrder140[identity]:staffPortraitOrder140[idx];
       return `<article class="staffTile140${active?' active140':''}">
@@ -1101,9 +1104,12 @@ renderStaff38=function(){
         </div>
         <div class="staffText140">
           <div class="staffIdentity140">${esc(name)}${identity>=0?` <span class="staffAge140">(${staffAges137[identity]})</span>`:''}</div>
-          <span>${grade}${active?' <small class="staffHired140">· Eingestellt</small>':''}</span>
+          <span>${grade}</span>
           <span class="staffPay140">${euro(role[1][l])} Mindestlohn / Woche</span>
-          <button onclick="staffDetails140('${r}',${l})" aria-label="Details zu ${esc(name)}">Details</button>
+          <div class="staffActions">
+            <button type="button" onclick="staffDetails140('${r}',${l})" aria-label="Details zu ${esc(name)}">Details</button>
+            ${hiringAction}
+          </div>
         </div>
       </article>`;
     }).join('');
