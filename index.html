@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Used Car Tycoon – Version 1.0.57</title>
+<title>Used Car Tycoon – Version 1.0.58</title>
 <script>const UCT_VERSION=document.title.split(' ').pop();</script>
 <style>
 :root{--bg:#eef1f4;--panel:#fff;--ink:#17212b;--muted:#697785;--line:#dce2e8;--nav:#172635;--accent:#d28a32;--green:#18794e;--red:#b43d3d;--shadow:0 8px 24px rgba(20,35,50,.08)}
@@ -428,6 +428,20 @@ main .content>.page{box-sizing:border-box;padding:12px 16px}
 @media(min-width:901px){main>.layout{gap:0!important;align-items:start!important}.layout>.sidebar{top:0!important;align-self:start!important;scrollbar-gutter:stable}}
 @media(max-width:900px){#hero128{height:170px!important}#hero128 .stats128{width:calc(100% - 20px)!important}main .content>.page{padding:8px}}
 </style><style id="fix140">#hero128{background-size:contain!important;background-position:center!important;background-color:#174536!important}.scene118 .startVersion108{display:block!important;position:absolute;bottom:8px;right:12px;z-index:20;margin:0!important;color:#fff4db!important;background:#102e26dd;padding:4px 8px;border-radius:4px;pointer-events:none}</style><style>#personnel>.panel{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}#personnel h2{color:#f5d69a!important;background:#174536!important}.sceneCanvas118>img{clip-path:inset(0 0 5% 0)}
+.reviewList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px;list-style:none;padding:0;margin:0}
+.reviewCard{height:100%;padding:12px;border:1px solid #977749;border-radius:10px;background:#153b2e;color:#fff4db}
+.reviewCard .reviewHeader{position:static;width:auto;display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:8px;padding:0;border:0;background:none;color:inherit;box-shadow:none}
+.reviewAvatar{display:block;position:relative;flex:0 0 40px;height:40px;border-radius:50%;overflow:hidden;background:#dce7dc;color:#516c5d}
+.reviewAvatar::before,.reviewAvatar::after{content:'';position:absolute;left:50%;transform:translateX(-50%);background:currentColor}
+.reviewAvatar::before{top:7px;width:12px;height:12px;border-radius:50%}
+.reviewAvatar::after{top:22px;width:25px;height:19px;border-radius:50% 50% 0 0}
+.reviewByline{flex:1;min-width:80px;overflow-wrap:anywhere}
+.reviewByline small{display:block;color:#e5d8bb}
+.reviewPoints{margin-left:auto;padding:3px 7px;border-radius:5px;background:#354d3d;font-size:.8rem;font-weight:700;white-space:nowrap}
+.reviewPoints.positive{background:#285534;color:#e2ffc5}
+.reviewPoints.negative{background:#66372f;color:#ffe1d2}
+.reviewCard blockquote{margin:10px 0 5px;font-style:italic;overflow-wrap:anywhere}
+.reviewCard .reviewReason{margin:0;color:#e5d8bb;font-size:.8rem;overflow-wrap:anywhere}
 .mobileDealerBanner{display:none}
 @media(max-width:850px){
   #hero128{height:auto!important;background-image:none!important;border:1px solid #977749!important;border-radius:8px!important;margin-bottom:8px!important}
@@ -563,7 +577,7 @@ main .content>.page{box-sizing:border-box;padding:12px 16px}
    <div id="stock" class="page hidden">
     <div class="panel"><h2>Verkauf</h2><p class="muted desktop98hide">Deine Fahrzeuge – der geschätzte Marktwert ist eine Prognose, keine Preisgarantie.</p><div id="capacity38" class="notice"></div><div id="strategy"></div><div id="stockTable"></div></div>
    </div>
-   <div id="research" class="page hidden"><div class="panel research90"><h2>Forschung</h2><div id="research90"></div></div></div><div id="collection" class="page hidden"><div class="panel"><h2>Meine Privatgarage</h2><div id="collection41"></div></div></div><div id="personnel" class="page hidden"><div class="panel"><h2>Personal</h2><div id="staff38"></div></div></div><div id="reputation" class="page hidden"><h2>Händlerruf</h2><div id="dealerStatus73" class="notice"></div><div id="reviews"></div></div><div id="finance" class="page hidden">
+   <div id="research" class="page hidden"><div class="panel research90"><h2>Forschung</h2><div id="research90"></div></div></div><div id="collection" class="page hidden"><div class="panel"><h2>Meine Privatgarage</h2><div id="collection41"></div></div></div><div id="personnel" class="page hidden"><div class="panel"><h2>Personal</h2><div id="staff38"></div></div></div><div id="reputation" class="page hidden"><h2>Händlerruf</h2><div id="reviews"></div></div><div id="finance" class="page hidden">
     <div class="panel"><h2>Finanzübersicht</h2><div class="grid finance105">
      <div class="metric"><span>Geerbter Fahrzeugwert</span><strong id="fStart">–</strong></div><div class="metric"><span>Startkapital</span><strong id="fInitialCapital">–</strong></div>
      <div class="metric"><span>Einkäufe</span><strong id="fBuys">–</strong></div>
@@ -701,7 +715,25 @@ function billWeek(b){return b.week??Math.floor(b.day/7);}
 function createBill(){let b=quoteBill();b.day=state.day;b.week=Math.floor((state.day-1)/7);b.total=b.tax+b.insurance+b.power+b.water+b.interest+b.old+b.wages;state.operatingCosts+=b.tax+b.insurance+b.power+b.water+b.wages;state.wages38=0;state.wageDays68={};state.fleetWeek71=null;state.interestCosts+=b.interest;state.debt=b.total;state.weekBase=state.sales;state.weekBuyBase65=state.buys;state.weekRepairBase65=state.repairTotal65;state.weekProfitBase=state.profit;state.lossCarry=b.carry;state.pendingBill=b;render();}
 function billModal(){let b=state.pendingBill;if(!b)return;let row=(name,value)=>`<div class="billrow"><span>${name}</span><b>${value}</b></div>`;modal(`<h2>Wochenabrechnung ${billWeek(b)}</h2><div class="billstatement">${row('Wochenumsatz gesamt',b.revenue65==null?'–':euro(b.revenue65))}<hr><b>Ausgaben der Woche</b>${row('Einkauf Fahrzeuge',b.purchases65==null?'–':euro(b.purchases65))}${row('Reparaturkosten',b.repairs65==null?'–':euro(b.repairs65))}<p class="muted">Fahrzeugkäufe und Reparaturen sind hier Zahlungsinformationen, nicht zusätzlich fällige Rechnungsbeträge.</p>${b.avgCount71==null?'':`<p class="muted">Durchschnittlicher Fuhrpark: ${b.avgCount71.toLocaleString('de-DE',{maximumFractionDigits:2})} Fahrzeuge · ${euro(b.avgValue71)} · ${b.sampleDays71} erfasste Tageswerte</p>`}${row('Strom',euro(b.power))}${row('Wasser',euro(b.water))}${row('Versicherung',euro(b.insurance))}${row('Lohnkosten',euro(b.wages||0))}<hr>${row('Wochengewinn vor Steuern',b.profit==null?'–':euro(b.profit))}${row('Gewinnsteuer',euro(b.tax))}<hr>${row('Altschulden',euro(b.old))}${row('Zinsen',euro(b.interest))}<hr><div class="billtotal">${row('Gesamtbetrag',euro(state.debt))}</div>${row('Verfügbares Guthaben',euro(state.cash))}</div><label>Teilbetrag <input id="partialBill" type="number" min="0" max="${Math.min(state.cash,state.debt)}" value="${Math.min(state.cash,state.debt)}"></label><div class="actions billactions"><button class="bill-pay" ${state.cash<state.debt?'disabled':''} onclick="payBill(state.debt)">Vollständig bezahlen</button><button class="bill-part" onclick="payBill(Number(document.getElementById('partialBill').value))">Teilbetrag bezahlen</button><button class="bill-delay" onclick="payBill(0)">Zahlung aufschieben</button></div><p>10 % Zinsen auf den offenen Rest bei der nächsten Abrechnung.</p>`);}
 function payBill(amount){if(!state.pendingBill)return;amount=clamp(Math.floor(Number(amount)||0),0,Math.min(state.cash,state.debt));statPayment105(amount);state.cash-=amount;state.debt-=amount;state.bills.unshift({...state.pendingBill,paid:amount,remaining:state.debt});state.pendingBill=null;insolvencyCheck69();award73(state.bills[0]);closeCard();render();if(state.bankrupt69||state.warning69)insolvencyModal69();else showStatus73();}
-function render30(){let b=quoteBill();document.getElementById('weeklyFinance').innerHTML=`<h3>Wochenabrechnung</h3><p>Nächster Stichtag: ${Math.floor((state.day-1)/7+1)*7+1} · Wochenumsatz ${euro(state.sales-state.weekBase)}</p><p>Einkauf Fahrzeuge ${euro(b.purchases65)} · Reparaturkosten ${euro(b.repairs65)}</p><p>Wochengewinn vor Steuer ${euro(b.profit)} · Verlustvortrag ${euro(state.lossCarry)} · Voraussichtliche Gewinnsteuer ${euro(b.tax)} · Voraussichtliche neue Kosten ${euro(b.tax+b.insurance+b.power+b.water+b.wages)} · Offene Beträge ${euro(state.debt)} · nächste Zinsen ${euro(b.interest)}</p><p>Nettovermögen ${euro(state.cash+stockValue()+collectionValue41()-state.debt)} · Gewinn nach Betriebskosten ${euro(state.profit-state.operatingCosts-state.interestCosts)}</p>${state.pendingBill?'<button onclick="billModal()">Offene Abrechnung öffnen</button>':''}${state.bills.slice(0,20).map(x=>`<p>Wochenabrechnung ${billWeek(x)}: ${euro(x.total)} fällig · ${euro(x.paid)} bezahlt · ${euro(x.remaining)} offen</p>`).join('')}`;document.getElementById('reviews').innerHTML=`<h3>${state.reputation} / 100 · ${repTitle(state.reputation)}</h3><p>Kundeninteresse und Einkaufsrabatte hängen vom Ruf ab.</p>`+state.reviews.slice(0,50).map(x=>`<div class="notice"><b>${esc(x.name)} · ${x.delta>0?'+':''}${x.delta} Punkte</b><p>Tag ${x.day}: ${esc(x.msg)}</p><p style="font-style:italic">„${esc(x.quote65||legacyQuote65(x))}“</p></div>`).join('');}
+function render30(){let b=quoteBill();document.getElementById('weeklyFinance').innerHTML=`<h3>Wochenabrechnung</h3><p>Nächster Stichtag: ${Math.floor((state.day-1)/7+1)*7+1} · Wochenumsatz ${euro(state.sales-state.weekBase)}</p><p>Einkauf Fahrzeuge ${euro(b.purchases65)} · Reparaturkosten ${euro(b.repairs65)}</p><p>Wochengewinn vor Steuer ${euro(b.profit)} · Verlustvortrag ${euro(state.lossCarry)} · Voraussichtliche Gewinnsteuer ${euro(b.tax)} · Voraussichtliche neue Kosten ${euro(b.tax+b.insurance+b.power+b.water+b.wages)} · Offene Beträge ${euro(state.debt)} · nächste Zinsen ${euro(b.interest)}</p><p>Nettovermögen ${euro(state.cash+stockValue()+collectionValue41()-state.debt)} · Gewinn nach Betriebskosten ${euro(state.profit-state.operatingCosts-state.interestCosts)}</p>${state.pendingBill?'<button onclick="billModal()">Offene Abrechnung öffnen</button>':''}${state.bills.slice(0,20).map(x=>`<p>Wochenabrechnung ${billWeek(x)}: ${euro(x.total)} fällig · ${euro(x.paid)} bezahlt · ${euro(x.remaining)} offen</p>`).join('')}`;renderReviews();}
+function renderReviews(){
+  const cards=state.reviews.slice(0,50).map(x=>{
+    const tone=x.delta>0?'positive':x.delta<0?'negative':'neutral';
+    return `<li><article class="reviewCard">
+      <div class="reviewHeader">
+        <span class="reviewAvatar" aria-hidden="true"></span>
+        <div class="reviewByline"><strong>${esc(x.name)}</strong><small>Spieltag ${x.day}</small></div>
+        <span class="reviewPoints ${tone}">${x.delta>0?'+':''}${x.delta} ${Math.abs(x.delta)===1?'Punkt':'Punkte'}</span>
+      </div>
+      <blockquote>„${esc(x.quote65||legacyQuote65(x))}“</blockquote>
+      <p class="reviewReason">${esc(x.msg)}</p>
+    </article></li>`;
+  }).join('');
+  document.getElementById('reviews').innerHTML=`<h3>${state.reputation} / 100 · ${repTitle(state.reputation)}</h3>
+    <p>Kundeninteresse und Einkaufsrabatte hängen vom Ruf ab.</p>
+    <h3>Kundenbewertungen</h3>
+    ${cards?`<ul class="reviewList" role="list">${cards}</ul>`:'<p>Noch keine Kundenbewertungen.</p>'}`;
+}
 function bell(){if(!audioOn)return;try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume();for(let i=0;i<2;i++){let t=ac.currentTime+i*.16;for(let f of [1050,1640,2310]){let o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.0001,t+.65);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.65);}}}catch(e){}}
 const repTitles=['Durchtriebener Betrüger und Wegelagerer','Motorisierter Bandit','Zwielichtiger Schrottbaron','Windiger Hinterhofgauner','Leicht dubioser Saftladenbetreiber','Gebrauchtwagenhändler mit Restvertrauen','Ehrenwerter Blechverkäufer','Vertrauenswürdiger PS-Patron','Großmeister des Handschlaggeschäfts','König der Gebrauchtwagen','Goldene Legende des Automobilhandels'];
 const repJokes=[['Selbst der Schrottplatz verlangt Vorkasse.','Dein Handschlag braucht einen Anwalt.'],['Die Kunden zählen nach dem Besuch ihre Räder.','Dein Ruf fährt ohne TÜV.'],['Die Nachbarn verstecken ihre Autoschlüssel.','Probefahrt nur mit Zeugen.'],['Die Kunden bringen ihren eigenen Gutachter mit.','Das Kleingedruckte hat inzwischen Kleingedrucktes.'],['Der Kaffee ist vertrauenswürdiger als das Angebot.','Immerhin ist das Büro noch offen.'],['Man gibt dir eine Chance. Und prüft den Ölstand.','Ein Handschlag ist wieder denkbar.'],['Dein Wort hat langsam TÜV.','Die Kundschaft kommt wieder.'],['Die Kunden empfehlen dich sogar ihren Schwiegereltern.','Dein Handschlag ist mehr wert als ein Rabatt.'],['Dein Ruf hat mehr PS als dein Fuhrpark.','Die Konkurrenz schaut neidisch über den Zaun.'],['Die Kunden stehen Schlange.','Der Hof braucht einen roten Teppich.'],['Du könntest einem Fisch ein Cabrio verkaufen.','Selbst die Konkurrenz empfiehlt dich.']];
@@ -969,7 +1001,7 @@ function status73(p){if(!p.status73){p.status73=Math.max(1,...(p.bills||[]).filt
 function award73(b){if(!b||b.remaining>0||state.bankrupt69)return;let old=status73(state),next=tier73(b.revenue65||0);if(next>old){state.status73=next;state.statusQueue73??=[];for(let i=old+1;i<=next;i++)state.statusQueue73.push(i);}}
 function showStatus73(){if(!state||building51||state.bankrupt69||state.warning69||state.pendingBill||repActive35||document.getElementById('modalRoot').innerHTML||!state.statusQueue73?.length)return false;let n=state.statusQueue73[0];modal(`<h2>${n===1?'Dein Abenteuer beginnt':'Händlerstatus aufgestiegen!'}</h2><div class="statusScene73"><img src="${statusArt73[n-1]}" alt="${statusTitles73[n-1]}">${n>1?confetti52():''}</div><div class="statusStars73" style="text-align:center">${Array.from({length:n},(_,i)=>`<span style="--i:${i}">★</span>`).join('')}</div><h3 style="text-align:center">${statusTitles73[n-1]}</h3><p>${statusMessages73[n-1]}</p><button class="primary" onclick="dismissStatus73()">Weiter</button>`);if(n>1)bell();return true;}
 function dismissStatus73(){state.statusQueue73.shift();save();closeCard();if(!showStatus73()){win51();garageCheck39();}}
-const renderOld73=render;render=function(){if(state)status73(state);renderOld73();if(!state||building51)return;let n=status73(state),w=document.querySelector('.welcome'),el=document.getElementById('dealerStatus73');if(w){w.classList.add('status73');w.style.backgroundImage=`linear-gradient(transparent 25%,rgba(0,0,0,.8)),url('${statusArt73[n-1]}')`; }if(el)el.innerHTML=`<h3>Händlerstatus</h3><div class="statusStars73">${'★'.repeat(n)}${'☆'.repeat(5-n)}</div><b>${statusTitles73[n-1]}</b><p>${n<5?'Nächster Status: '+euro(statusThreshold73[n])+' Wochenumsatz':'Höchster Händlerstatus erreicht!'}</p><img style="width:100%;max-width:none;height:auto;border-radius:8px" src="${statusArt73[n-1]}" alt="${statusTitles73[n-1]}">`;};
+const renderOld73=render;render=function(){if(state)status73(state);renderOld73();if(!state||building51)return;let n=status73(state),w=document.querySelector('.welcome');if(w){w.classList.add('status73');w.style.backgroundImage=`linear-gradient(transparent 25%,rgba(0,0,0,.8)),url('${statusArt73[n-1]}')`; }};
 const garageOld73=garageCheck39;garageCheck39=function(){if(!showStatus73())garageOld73();};
 
 const renderOld75=render;
@@ -982,7 +1014,7 @@ function scrollPage76(p){
   if(ticket!==scrollTicket76)return;
   const page=document.getElementById(p);
   if(!page||page.classList.contains('hidden'))return;
-  const selectors={market:'#marketTable tbody tr:first-child, #marketTable .empty',stock:'#stockTable tbody tr:first-child, #stockTable .empty',reputation:'#dealerStatus73',collection:'#collection41',personnel:'#staff38',finance:'#insolvencyFinance70'};
+  const selectors={market:'#marketTable tbody tr:first-child, #marketTable .empty',stock:'#stockTable tbody tr:first-child, #stockTable .empty',collection:'#collection41',personnel:'#staff38',finance:'#insolvencyFinance70'};
   const target=(selectors[p]&&page.querySelector(selectors[p]))||page;
   const header=document.querySelector('header');
   const offset=Math.max(0,header?.getBoundingClientRect().bottom||0)+10;
