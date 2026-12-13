@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Used Car Tycoon – Version 1.0.53</title>
+<title>Used Car Tycoon – Version 1.0.54</title>
 <script>const UCT_VERSION=document.title.split(' ').pop();</script>
 <style>
 :root{--bg:#eef1f4;--panel:#fff;--ink:#17212b;--muted:#697785;--line:#dce2e8;--nav:#172635;--accent:#d28a32;--green:#18794e;--red:#b43d3d;--shadow:0 8px 24px rgba(20,35,50,.08)}
@@ -428,6 +428,17 @@ main .content>.page{box-sizing:border-box;padding:12px 16px}
 @media(min-width:901px){main>.layout{gap:0!important;align-items:start!important}.layout>.sidebar{top:0!important;align-self:start!important;scrollbar-gutter:stable}}
 @media(max-width:900px){#hero128{height:170px!important}#hero128 .stats128{width:calc(100% - 20px)!important}main .content>.page{padding:8px}}
 </style><style id="fix140">#hero128{background-size:contain!important;background-position:center!important;background-color:#174536!important}.scene118 .startVersion108{display:block!important;position:absolute;bottom:8px;right:12px;z-index:20;margin:0!important;color:#fff4db!important;background:#102e26dd;padding:4px 8px;border-radius:4px;pointer-events:none}</style><style>#personnel>.panel{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}#personnel h2{color:#f5d69a!important;background:#174536!important}.sceneCanvas118>img{clip-path:inset(0 0 5% 0)}
+.mobileDealerBanner{display:none}
+@media(max-width:900px) and (hover:none) and (pointer:coarse){
+  #hero128{height:auto!important;background-image:none!important;border:1px solid #977749!important;border-radius:8px!important;margin-bottom:8px!important}
+  #hero128 .mobileDealerBanner{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);min-height:80px;background:#153b2e;color:#fff4db}
+  .mobileDealerBanner .dealerRankText{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:8px 10px;line-height:1.15}
+  .mobileDealerBanner small{color:#e6c88c;font-size:11px}
+  .mobileDealerBanner strong{font-size:clamp(14px,4vw,18px);overflow-wrap:anywhere}
+  .mobileDealerBanner .dealerRankStars{color:#ffd36b;letter-spacing:2px;font-size:15px}
+  .mobileDealerBanner .dealerRankArt{background:var(--dealer-panorama) 53% center / auto 100% no-repeat}
+  #hero128 .stats128{position:static!important;width:100%!important;padding:4px!important;gap:3px}
+}
 #personnel .panel>h2{margin:0 0 7px!important;padding:5px 10px!important}
 #personnel #staff38{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 .staffRow140{display:grid;grid-template-columns:clamp(110px,16%,180px) minmax(0,1fr);gap:7px}
@@ -448,11 +459,15 @@ main .content>.page{box-sizing:border-box;padding:12px 16px}
 .active140{border-color:#408735}
 .staffActions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 5px;width:100%;margin-top:auto}
 .staffActions button{padding-inline:7px}
-.staffActions .staffHire,.staffEmployed{display:inline-flex;align-items:center;justify-content:center;gap:4px;box-sizing:border-box;min-height:32px;margin:2px 0 0 auto;padding:4px clamp(5px,.7vw,12px);border:1px solid #347738;border-radius:6px;font-size:13px;font-weight:750}
+.staffActions .staffHire,.staffActions .staffFire{display:inline-flex;align-items:center;justify-content:center;gap:4px;box-sizing:border-box;min-height:32px;margin:2px 0 0 auto;padding:4px clamp(5px,.7vw,12px);border:1px solid #347738;border-radius:6px;font-size:13px;font-weight:750}
 #personnel .staffActions .staffHire{flex:1 0 auto;min-height:40px;padding:5px clamp(6px,.65vw,12px);font-size:clamp(13px,1.05vw,16px);background:#246735!important;color:#fff!important}
 #personnel .staffActions .staffHire:not(:disabled):hover{background:#1b5429!important}
 #personnel .staffActions .staffHire:disabled{background:#496b4f!important;border-color:#78927c!important;opacity:1;cursor:default}
-.staffEmployed{background:#a9d88b;color:#17392c}
+.staffEmployed{display:inline-flex;align-items:center;gap:3px;margin:0;padding:2px 4px;min-height:0;border:0;background:#a9d88b;color:#17392c;font-size:11px}
+.staffEmployed svg{width:12px;height:12px}
+.staffGrade{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+#personnel .staffActions .staffFire{flex:1 0 auto;min-height:40px;padding:5px 8px;background:#813a32!important;color:#fff!important}
+#personnel .staffActions .staffFire:hover{background:#672c26!important}
 .staffActions svg{width:15px;height:15px;flex-shrink:0}
 @media(min-width:901px){
   body:has(#personnel:not(.hidden)){display:flex;flex-direction:column;min-height:100dvh}
@@ -465,9 +480,10 @@ main .content>.page{box-sizing:border-box;padding:12px 16px}
 @media(min-width:901px) and (max-height:980px){
   main .content>#personnel.page{padding-block:3px}
   #personnel #staff38{gap:3px}
+  #personnel .staffActions :is(.staffHire,.staffFire){margin-top:0}
   #personnel .staffText140{padding-block:2px;gap:1px;font-size:12px}
   #personnel .staffIdentity140{font-size:14px}
-  #personnel .staffActions :is(button:not(.staffHire),.staffEmployed){min-height:27px;margin-top:0;padding-block:2px;font-size:12px}
+  #personnel .staffActions button:not(.staffHire,.staffFire){min-height:27px;margin-top:0;padding-block:2px;font-size:12px}
 }
 @media(max-width:900px){
   .staffRow140{grid-template-columns:minmax(0,1fr);gap:4px}
@@ -526,7 +542,7 @@ main .content>.page{box-sizing:border-box;padding:12px 16px}
    <button id="ranking130" class="navbtn" onclick="ranking51()" hidden><svg class="nav127icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h10v7a5 5 0 0 1-10 0z M7 5H3v3a4 4 0 0 0 4 4 M17 5h4v3a4 4 0 0 1-4 4 M12 15v5 M7 21h10"/></svg>Rangliste</button><button class="navbtn" onclick="startScreen()"><svg class="nav127icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg>Hauptmenü</button>
   </aside>
   <section class="content">
-   <div id="hero128"><div class="stats128"></div></div><div id="dashboard" class="page">
+   <div id="hero128"><div class="mobileDealerBanner"><div class="dealerRankText"><small>Händlerstatus</small><strong></strong><span class="dealerRankStars" role="img"></span></div><div class="dealerRankArt" aria-hidden="true"></div></div><div class="stats128"></div></div><div id="dashboard" class="page">
     <div class="panel cockpit131"><div class="grid business101">
      <div class="metric instrument131"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="26" height="19" rx="3"/><path d="M3 11h26M20 17h5"/></svg><strong id="mCash">–</strong><span>Liquidität</span></div>
      <div class="metric instrument131"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 16 4-9h16l4 9v9H4z M4 16h24M8 21h3m10 0h3M7 25v3m18-3v3"/></svg><strong id="mCount">0</strong><span>Fahrzeuge im Bestand</span></div>
@@ -1178,7 +1194,15 @@ function finish128(){config51={names:names128.slice(0,count128).map((n,i)=>n.tri
 function launch128(){launch51();session51.players.forEach((p,i)=>p.character128=choices128[i]);state=session51.players[0];save();render();showPage('dashboard');}
 const resume128=resume51;resume51=function(){resume128();showPage('dashboard');};
 const start128=startScreen;startScreen=function(){start128();const m=document.querySelector('.fullscreen112');if(m)m.addEventListener('click',e=>{if(e.target.closest('.new112,.fresh118')){e.preventDefault();e.stopImmediatePropagation();setup128();}},true);};
-const render128=render;render=function(){render128();if(!state||building51)return;const c=state.character128||1,src='./character_'+c+'.png';const brand=document.querySelector('.brand127');if(brand)brand.innerHTML='<img class="portrait128" src="'+src+'" alt="Dein Charakter">';const hero=document.getElementById('hero128');if(hero){hero.style.backgroundImage='url("./dealer_stage_'+Math.max(1,Math.min(5,status73(state)))+'.jpg")';hero.querySelector('.stats128').innerHTML=[['Fahrzeuge im Bestand',state.stock.length,'stock'],['Offene Kundenangebote',state.stock.filter(c=>c.offer?.day===state.day&&!c.offer.closed).length,'stock'],['Angebote zum Ankauf',state.market.length,'market']].map(([l,v,p])=>'<div><button class="quick135" onclick="showPage(\''+p+'\')"><span>'+l+'</span><strong>'+v+'</strong></button></div>').join('');}};
+const render128=render;render=function(){render128();if(!state||building51)return;const c=state.character128||1,src='./character_'+c+'.png';const brand=document.querySelector('.brand127');if(brand)brand.innerHTML='<img class="portrait128" src="'+src+'" alt="Dein Charakter">';const hero=document.getElementById('hero128');if(hero){const tier=Math.max(1,Math.min(5,status73(state)));
+const panorama='url("./dealer_stage_'+tier+'.jpg")';
+hero.style.backgroundImage=panorama;
+hero.style.setProperty('--dealer-panorama',panorama);
+const rank=hero.querySelector('.mobileDealerBanner'),stars=rank.querySelector('.dealerRankStars');
+rank.querySelector('strong').textContent=statusTitles73[tier-1];
+stars.textContent='★'.repeat(tier)+'☆'.repeat(5-tier);
+stars.setAttribute('aria-label',tier+' von 5 Sternen');
+hero.querySelector('.stats128').innerHTML=[['Fahrzeuge im Bestand',state.stock.length,'stock'],['Offene Kundenangebote',state.stock.filter(c=>c.offer?.day===state.day&&!c.offer.closed).length,'stock'],['Angebote zum Ankauf',state.market.length,'market']].map(([l,v,p])=>'<div><button class="quick135" onclick="showPage(\''+p+'\')"><span>'+l+'</span><strong>'+v+'</strong></button></div>').join('');}};
 
 const render130=render;render=function(){render130();if(!state||building51)return;document.getElementById('ranking130').hidden=!(session51?.players?.length>1);};
 const start133=startScreen;startScreen=function(){start133();const m=document.querySelector('.fullscreen112')||document.querySelector('.startmodal');if(m)m.appendChild(audioButton);};
@@ -1208,7 +1232,7 @@ renderStaff38=function(){
       const name=active?employee.name:staffNames137[idx];
       const hiringBlock=employee?'Diese Stelle ist bereits besetzt.':l>maxGrade38()?'Benötigter Händlerruf: '+[60,70,90][l]:'';
       const hiringAction=active
-        ? `<span class="staffEmployed">${staffBriefcase} Eingestellt</span>`
+        ? `<button type="button" class="staffFire" onclick="fire38('${r}')" aria-label="${esc(name)} entlassen">Entlassen</button>`
         : `<button type="button" class="staffHire" ${hiringBlock?`disabled title="${hiringBlock}"`:''} onclick="hire38('${r}',${l})" aria-label="${esc(name)} einstellen">${staffBriefcase} Einstellen</button>`;
       const identity=staffNames137.indexOf(name);
       const portrait=identity>=0?staffPortraitOrder140[identity]:staffPortraitOrder140[idx];
@@ -1219,7 +1243,7 @@ renderStaff38=function(){
         </div>
         <div class="staffText140">
           <div class="staffIdentity140">${esc(name)}${identity>=0?` <span class="staffAge140">(${staffAges137[identity]})</span>`:''}</div>
-          <span>${grade}</span>
+          <div class="staffGrade">${grade}${active?`<span class="staffEmployed">${staffBriefcase} Eingestellt</span>`:''}</div>
           <span class="staffPay140">${euro(role[1][l])} Mindestlohn / Woche</span>
           <div class="staffActions">
             <button type="button" onclick="staffDetails140('${r}',${l})" aria-label="Details zu ${esc(name)}">Details</button>
