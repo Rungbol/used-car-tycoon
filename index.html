@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Used Car Tycoon – Version 1.0.55</title>
+<title>Used Car Tycoon – Version 1.0.56</title>
 <script>const UCT_VERSION=document.title.split(' ').pop();</script>
 <style>
 :root{--bg:#eef1f4;--panel:#fff;--ink:#17212b;--muted:#697785;--line:#dce2e8;--nav:#172635;--accent:#d28a32;--green:#18794e;--red:#b43d3d;--shadow:0 8px 24px rgba(20,35,50,.08)}
@@ -436,7 +436,7 @@ main .content>.page{box-sizing:border-box;padding:12px 16px}
   .mobileDealerBanner small{color:#e6c88c;font-size:11px}
   .mobileDealerBanner strong{font-size:clamp(14px,4vw,18px);overflow-wrap:anywhere}
   .mobileDealerBanner .dealerRankStars{color:#ffd36b;letter-spacing:2px;font-size:15px}
-  .mobileDealerBanner .dealerRankArt{background:var(--dealer-panorama) 53% center / auto 100% no-repeat}
+  .mobileDealerBanner .dealerRankArt{background:var(--dealer-panorama) var(--dealer-mobile-position) center / auto 100% no-repeat}
   #hero128 .stats128{position:static!important;width:100%!important;padding:4px!important;gap:3px}
 }
 #personnel .panel>h2{margin:0 0 7px!important;padding:5px 10px!important}
@@ -1208,6 +1208,8 @@ const render128=render;render=function(){render128();if(!state||building51)retur
 const panorama='url("./dealer_stage_'+tier+'.jpg")';
 hero.style.backgroundImage=panorama;
 hero.style.setProperty('--dealer-panorama',panorama);
+// Align the mobile crop with the featured car in each panorama, from tier 1 to 5.
+hero.style.setProperty('--dealer-mobile-position',['34%','45%','50%','57%','55%'][tier-1]);
 const rank=hero.querySelector('.mobileDealerBanner'),stars=rank.querySelector('.dealerRankStars');
 rank.querySelector('strong').textContent=statusTitles73[tier-1];
 stars.textContent='★'.repeat(tier)+'☆'.repeat(5-tier);
