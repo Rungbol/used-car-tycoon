@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Used Car Tycoon – Version 1.0.59</title>
+<title>Used Car Tycoon – Version 1.0.60</title>
 <script>const UCT_VERSION=document.title.split(' ').pop();</script>
 <style>
 :root{--bg:#eef1f4;--panel:#fff;--ink:#17212b;--muted:#697785;--line:#dce2e8;--nav:#172635;--accent:#d28a32;--green:#18794e;--red:#b43d3d;--shadow:0 8px 24px rgba(20,35,50,.08)}
@@ -534,7 +534,24 @@ main .content>.page{box-sizing:border-box;padding:12px 16px}
 .lab44 footer{margin-top:12px}
 .lab44 footer .primary{flex:1}
 .lab44 footer button{white-space:normal!important}
-</style></head>
+</style><style>
+.modal:has(.weekReceipt){width:min(580px,96vw)}
+.modal .weekReceipt{position:relative;margin:0 auto 15px;padding:16px clamp(12px,4vw,28px) 25px;color:#29271e!important;background:repeating-linear-gradient(0deg,#f5eddb 0 2px,#f8f0df 2px 4px);font:500 clamp(12px,2.8vw,15px)/1.35 ui-monospace,"Courier New",monospace;box-shadow:0 6px 16px #0004}
+.weekReceipt::after{content:'';position:absolute;inset:auto 0 0;height:7px;background:linear-gradient(135deg,transparent 50%,#f8f0df 51%) 0 0/14px 7px repeat-x,linear-gradient(225deg,transparent 50%,#f8f0df 51%) 0 0/14px 7px repeat-x;transform:translateY(100%) rotate(180deg);pointer-events:none}
+.weekReceipt .receiptLogo{display:block;width:94px;height:auto;margin:0 auto 8px;filter:grayscale(1);opacity:.86}
+.modal .weekReceipt h2,.modal .weekReceipt h3{margin:0 0 6px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:#29271e!important;font-family:inherit!important}
+.modal .weekReceipt h2{text-align:center;font-size:clamp(16px,4vw,23px)}
+.modal .weekReceipt h3{font-size:1em}
+.weekReceipt hr{margin:7px 0;border:0;border-top:1px dashed #8d7e63}
+.weekReceipt .billrow{padding:3px 0;gap:8px}
+.weekReceipt .billrow span{min-width:0}
+.weekReceipt .billrow b{color:#29271e;white-space:nowrap;text-align:right}
+.weekReceipt .billtotal{margin:4px 0;padding:4px 8px;background:#e6dbc3;border-block:1px solid #948364;font-size:1.13em;font-weight:700}
+.receiptPayment{padding-top:5px}
+.receiptPayment .billactions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.receiptPayment p{margin-bottom:0;font-size:.86em}
+</style>
+</head>
 <body>
 <header>
  <div class="brand"><img class="logo100" src="./uct_logo.png" alt="Used Car Tycoon – Vom Hinterhofhändler zum Automobilimperium!"><span class="version100"><span data-uct-version></span></span></div>
@@ -713,7 +730,7 @@ function fleetAverage71(){let week=Math.floor((state.day-1)/7),f=state.fleetWeek
 function quoteBill(tuningWeek=Math.floor((state.day-1)/7)){let avg=fleetAverage71(),insurance=Math.round(avg.value*.005),interest=Math.round(state.debt*.1),power=Math.round(35*avg.count),water=Math.round(14*avg.count),pre=state.profit-state.weekProfitBase-insurance-power-water-interest,wages=wages68(pre),profit=pre-wages,taxable=Math.max(0,profit-state.lossCarry);return {avgCount71:avg.count,avgValue71:avg.value,sampleDays71:avg.days,revenue65:state.sales-state.weekBase,purchases65:state.buys-state.weekBuyBase65,repairs65:state.repairTotal65-state.weekRepairBase65,tuning:state.tuningByWeek?.[tuningWeek]??0,wages,tax:Math.round(taxable*.4),insurance,power,water,interest,old:state.debt,profit,taxable,carry:Math.max(0,state.lossCarry-profit)};}
 function billWeek(b){return b.week??Math.floor(b.day/7);}
 function createBill(){let b=quoteBill(Math.floor((state.day-2)/7));b.day=state.day;b.week=Math.floor((state.day-1)/7);b.total=b.tax+b.insurance+b.power+b.water+b.interest+b.old+b.wages;state.operatingCosts+=b.tax+b.insurance+b.power+b.water+b.wages;state.wages38=0;state.wageDays68={};state.fleetWeek71=null;state.interestCosts+=b.interest;state.debt=b.total;state.weekBase=state.sales;state.weekBuyBase65=state.buys;state.weekRepairBase65=state.repairTotal65;state.weekProfitBase=state.profit;state.lossCarry=b.carry;state.pendingBill=b;render();}
-function billModal(){let b=state.pendingBill;if(!b)return;let row=(name,value)=>`<div class="billrow"><span>${name}</span><b>${value}</b></div>`;modal(`<h2>Wochenabrechnung ${billWeek(b)}</h2><div class="billstatement">${row('Wochenumsatz gesamt',b.revenue65==null?'–':euro(b.revenue65))}<hr><b>Ausgaben der Woche</b>${row('Einkauf Fahrzeuge',b.purchases65==null?'–':euro(b.purchases65))}${row('Reparaturkosten',b.repairs65==null?'–':euro(b.repairs65))}${row('Tuning-Kosten',b.tuning==null?'–':euro(b.tuning))}${row('Strom',euro(b.power))}${row('Wasser',euro(b.water))}${row('Versicherung',euro(b.insurance))}${row('Lohnkosten',euro(b.wages||0))}<hr>${row('Wochengewinn vor Steuern',b.profit==null?'–':euro(b.profit))}${row('Gewinnsteuer',euro(b.tax))}<hr>${row('Altschulden',euro(b.old))}${row('Zinsen',euro(b.interest))}<hr><div class="billtotal">${row('Gesamtbetrag',euro(state.debt))}</div>${row('Verfügbares Guthaben',euro(state.cash))}</div><label>Teilbetrag <input id="partialBill" type="number" min="0" max="${Math.min(state.cash,state.debt)}" value="${Math.min(state.cash,state.debt)}"></label><div class="actions billactions"><button class="bill-pay" ${state.cash<state.debt?'disabled':''} onclick="payBill(state.debt)">Vollständig bezahlen</button><button class="bill-part" onclick="payBill(Number(document.getElementById('partialBill').value))">Teilbetrag bezahlen</button><button class="bill-delay" onclick="payBill(0)">Zahlung aufschieben</button></div><p>10 % Zinsen auf den offenen Rest bei der nächsten Abrechnung.</p>`);}
+function billModal(){let b=state.pendingBill;if(!b)return;let row=(name,value)=>`<div class="billrow"><span>${name}</span><b>${value}</b></div>`;modal(`<div class="weekReceipt billstatement"><img class="receiptLogo" src="./uct_logo.png" alt="Used Car Tycoon"><h2>Wochenabrechnung ${billWeek(b)}</h2><hr>${row('Wochenumsatz gesamt',b.revenue65==null?'–':euro(b.revenue65))}<hr><h3>Ausgaben der Woche</h3>${row('Einkauf Fahrzeuge',b.purchases65==null?'–':euro(b.purchases65))}${row('Reparaturkosten',b.repairs65==null?'–':euro(b.repairs65))}${row('Tuning-Kosten',b.tuning==null?'–':euro(b.tuning))}${row('Strom',euro(b.power))}${row('Wasser',euro(b.water))}${row('Versicherung',euro(b.insurance))}${row('Lohnkosten',euro(b.wages||0))}<hr>${row('Wochengewinn vor Steuern',b.profit==null?'–':euro(b.profit))}${row('Gewinnsteuer',euro(b.tax))}<hr>${row('Altschulden',euro(b.old))}${row('Zinsen',euro(b.interest))}<hr><div class="billtotal">${row('Gesamtbetrag',euro(state.debt))}</div>${row('Verfügbares Guthaben',euro(state.cash))}</div><div class="receiptPayment"><label>Teilbetrag <input id="partialBill" type="number" min="0" max="${Math.min(state.cash,state.debt)}" value="${Math.min(state.cash,state.debt)}"></label><div class="actions billactions"><button class="bill-pay" ${state.cash<state.debt?'disabled':''} onclick="payBill(state.debt)">Vollständig bezahlen</button><button class="bill-part" onclick="payBill(Number(document.getElementById('partialBill').value))">Teilbetrag bezahlen</button><button class="bill-delay" onclick="payBill(0)">Zahlung aufschieben</button></div><p>10 % Zinsen auf den offenen Rest bei der nächsten Abrechnung.</p></div>`);}
 function payBill(amount){if(!state.pendingBill)return;amount=clamp(Math.floor(Number(amount)||0),0,Math.min(state.cash,state.debt));statPayment105(amount);state.cash-=amount;state.debt-=amount;state.bills.unshift({...state.pendingBill,paid:amount,remaining:state.debt});state.pendingBill=null;insolvencyCheck69();award73(state.bills[0]);closeCard();render();if(state.bankrupt69||state.warning69)insolvencyModal69();else showStatus73();}
 function render30(){let b=quoteBill();document.getElementById('weeklyFinance').innerHTML=`<h3>Wochenabrechnung</h3><p>Nächster Stichtag: ${Math.floor((state.day-1)/7+1)*7+1} · Wochenumsatz ${euro(state.sales-state.weekBase)}</p><p>Einkauf Fahrzeuge ${euro(b.purchases65)} · Reparaturkosten ${euro(b.repairs65)}</p><p>Wochengewinn vor Steuer ${euro(b.profit)} · Verlustvortrag ${euro(state.lossCarry)} · Voraussichtliche Gewinnsteuer ${euro(b.tax)} · Voraussichtliche neue Kosten ${euro(b.tax+b.insurance+b.power+b.water+b.wages)} · Offene Beträge ${euro(state.debt)} · nächste Zinsen ${euro(b.interest)}</p><p>Nettovermögen ${euro(state.cash+stockValue()+collectionValue41()-state.debt)} · Gewinn nach Betriebskosten ${euro(state.profit-state.operatingCosts-state.interestCosts)}</p>${state.pendingBill?'<button onclick="billModal()">Offene Abrechnung öffnen</button>':''}${state.bills.slice(0,20).map(x=>`<p>Wochenabrechnung ${billWeek(x)}: ${euro(x.total)} fällig · ${euro(x.paid)} bezahlt · ${euro(x.remaining)} offen</p>`).join('')}`;renderReviews();}
 function renderReviews(){
