@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Used Car Tycoon – Version 1.0.71</title>
+<title>Used Car Tycoon – Version 1.0.72</title>
 <script>const UCT_VERSION=document.title.split(' ').pop();</script>
 <style>
 :root{--bg:#eef1f4;--panel:#fff;--ink:#17212b;--muted:#697785;--line:#dce2e8;--nav:#172635;--accent:#d28a32;--green:#18794e;--red:#b43d3d;--shadow:0 8px 24px rgba(20,35,50,.08)}
@@ -620,6 +620,7 @@ main .content>.page{box-sizing:border-box;padding:12px 16px}
      <div class="metric instrument131"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 16 3l13 10v16H3z M8 29V15h16v14M8 20h16"/></svg><strong id="privateSlots40">0</strong><span>Private Stellplätze</span></div><div class="metric instrument131"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/></svg><strong id="mRep">50 / 100</strong><span>Händlerruf</span></div>
     </div></div>
     <input type="checkbox" id="dayConfirmSetting" hidden aria-hidden="true" tabindex="-1">
+    <div class="panel" id="branchOverview" hidden></div>
     <div class="panel dashboardEvents"><h2 id="eventsHeading">Letzte Ereignisse</h2><div id="events" class="muted" role="region" aria-labelledby="eventsHeading" tabindex="0">Dein Händlerabenteuer beginnt. Viel Erfolg!</div></div>
 <details class="panel lex59" id="lex59"><summary><strong>Fahrzeuglexikon</strong> · <span id="lexTotal59"></span></summary><p class="desktop98hide">Alle Fahrzeuge im Spiel – alphabetisch nach Hersteller und Modell. Basiswerte sind Richtwerte im Spiel.</p><div class="lexTools59"><input id="lexSearch59" placeholder="Marke, Modell oder Baureihe suchen …" aria-label="Fahrzeug suchen" oninput="lexRender59()"><select id="lexBrand59" aria-label="Hersteller" onchange="lexRender59()"></select></div><p id="lexCount59" aria-live="polite"></p><div id="lexResults59"></div></details>
    </div>
@@ -661,15 +662,50 @@ const round50=n=>Math.max(100,Math.round(n/50)*50);
 function faultRisk37(c,cheap){let i=c>=90?0:c>=80?1:c>=70?2:c>=60?3:c>=50?4:5;return (cheap?[.45,.55,.65,.78,.85,.90]:[.05,.10,.15,.25,.35,.45])[i];}
 function severity37(c){return Math.max(.8,Math.min(1.25,1+(78-c)*.01));}
 function makeCar(i){let c=catalog[i],condition=rand(58,94),value=round50(c[6]*condition/78*rand(95,105)/100),roll=Math.random(),cheap=roll<.22,ratio=cheap?rand(40,60):roll<.32?rand(90,105):rand(60,80),askBase68=round50(value*ratio/100),ask=round50(value*ratio/100*(1-bonus38("buyer",[.03,.06,.10]))),fault=Math.random()<faultRisk37(condition,cheap),repair=fault?Math.max(50,round50(value*(cheap?rand(17,43):rand(5,18))/100*severity37(condition))):0;return {id:state.nextId++,brand:c[0],model:c[1],series:c[2],year:+c[3],category:c[4],ask,askBase68,askDiscount68:askBase68-ask,value,km:Math.max(35000,c[7]+rand(-35000,35000)),hp:c[8],condition,rarity:rarity(c[6]),boughtFor:null,repair,known:false,offer:null};}
+const marketTurnoverTiers=[
+  [1_000_000,18],
+  [10_000_000,24],
+  [50_000_000,32],
+  [100_000_000,40],
+  [150_000_000,48]
+];
+const branchTurnoverThreshold=150_000_000;
+const branchPurchasePrice=20_000_000;
+const branchMarketBonus=24;
+function bestWeeklyRevenue(player){
+  return (player?.bills||[]).reduce((best,bill)=>Math.max(best,bill.revenue65||0),0);
+}
+function marketDailyLimit(player){
+  const best=bestWeeklyRevenue(player);
+  const base=marketTurnoverTiers.reduce((limit,[threshold,size])=>best>=threshold?size:limit,12);
+  return base+(player?.secondBranch?branchMarketBonus:0);
+}
 function generateMarket(){
- let used=new Set(),arr=[],cash=Math.max(0,state.cash||0),growth=Math.max(0,Math.min(1,Math.log10(Math.max(10000,cash)/10000)/3.3));
- let targeted=Math.round(3+7*growth), buyer=bonus38("buyer",[.1,.25,.5]);
- while(arr.length<12){let pool=catalog.map((c,i)=>i).filter(i=>!used.has(i));if(!pool.length)break;
- let weights=pool.map(i=>{let v=catalog[i][6],t=rarity(v),base=[55,25,15,4.5,.5][t]/Math.max(1,catalog.filter(c=>rarity(c[6])===t).length),b=t>=2?1+buyer:1;
- if(arr.length>=targeted)return base*b;
- let center=Math.max(3500,cash*.65),distance=Math.log(Math.max(1,v)/center),fit=Math.exp(-distance*distance/(2*.95*.95));
- return b*(.00001+fit*(v<=cash*1.6?1:.12));});
- let r=Math.random()*weights.reduce((a,b)=>a+b,0),j=weights.findIndex(w=>(r-=w)<0);let i=pool[j<0?pool.length-1:j];used.add(i);arr.push(makeCar(i));}return arr;
+  const cash=Math.max(0,state.cash||0);
+  const growth=Math.max(0,Math.min(1,Math.log10(Math.max(10000,cash)/10000)/3.3));
+  const buyerBonus=bonus38("buyer",[.1,.25,.5]);
+  const limit=marketDailyLimit(state);
+  const targeted=Math.round(limit*(3+7*growth)/12);
+  const center=Math.max(3500,cash*.65);
+  const rarityCounts=[0,0,0,0,0];
+  const pool=catalog.map((car,index)=>{
+    const value=car[6],tier=rarity(value);
+    rarityCounts[tier]++;
+    const distance=Math.log(Math.max(1,value)/center);
+    const fit=Math.exp(-distance*distance/(2*.95*.95));
+    const bonus=tier>=2?1+buyerBonus:1;
+    return {index,tier,bonus,targetWeight:bonus*(.00001+fit*(value<=cash*1.6?1:.12))};
+  });
+  const baseWeights=[55,25,15,4.5,.5];
+  const offers=[];
+  while(offers.length<limit&&pool.length){
+    const weights=pool.map(car=>offers.length<targeted?car.targetWeight:baseWeights[car.tier]/rarityCounts[car.tier]*car.bonus);
+    let pick=Math.random()*weights.reduce((sum,weight)=>sum+weight,0);
+    const index=weights.findIndex(weight=>(pick-=weight)<0);
+    const [selected]=pool.splice(index<0?pool.length-1:index,1);
+    offers.push(makeCar(selected.index));
+  }
+  return offers;
 }
 let storageOK=true;
 function save(){try{localStorage.setItem("uctycoon_save_v033",JSON.stringify(state));}catch(e){storageOK=false;}}
@@ -888,12 +924,15 @@ const roles38={fleet:['Fuhrparkmanager',[500,900,1500]],appraiser:['Gutachter',[
 const grades38=['Anfänger','Erfahren','Experte'];
 function setupStaff38(){state.staff38??={};state.wages38??=0;state.unlock38??=0;}
 function bonus38(role,values){let e=state?.staff38?.[role];return e?values[e.level]:0;}
-function capacity38(){return [10,15,20][state?.staff38?.fleet?.level]??5;}
+function capacity38(level=state?.staff38?.fleet?.level){
+  const base=[10,15,20][level]??5;
+  return base*(state?.secondBranch?2:1);
+}
 function weeklyWages38(){return Object.entries(state.staff38||{}).reduce((a,[r,e])=>a+roles38[r][1][e.level],0);}
 function repairTotalPrice65(c){return c.defects?.length?c.defects.reduce((a,d)=>a+repairPrice38(d.cost),0):repairPrice38(c.repair);}
 function repairPrice38(n){return Math.round(n*(1-bonus38('mechanic',[.1,.2,.3])));}
 function maxGrade38(){return state.reputation>=90?2:state.reputation>=70?1:state.reputation>=60?0:-1;}
-function benefit38(r,l){return {fleet:['10 Stellplätze','15 Stellplätze','20 Stellplätze'],appraiser:['25 % Mängelerkennung','50 % Mängelerkennung','75 % Mängelerkennung'],buyer:['3 % günstigere Angebote · seltene Fahrzeuge +10 %','6 % günstigere Angebote · seltene Fahrzeuge +25 %','10 % günstigere Angebote · seltene Fahrzeuge +50 %'],mechanic:['10 % günstigere Reparaturen','20 % günstigere Reparaturen','30 % günstigere Reparaturen'],seller:['3 % höhere Zahlungsbereitschaft · Anfragen +10 %','6 % höhere Zahlungsbereitschaft · Anfragen +20 %','10 % höhere Zahlungsbereitschaft · Anfragen +30 %']}[r][l];}
+function benefit38(r,l){return {fleet:[0,1,2].map(level=>capacity38(level)+' Stellplätze'),appraiser:['25 % Mängelerkennung','50 % Mängelerkennung','75 % Mängelerkennung'],buyer:['3 % günstigere Angebote · seltene Fahrzeuge +10 %','6 % günstigere Angebote · seltene Fahrzeuge +25 %','10 % günstigere Angebote · seltene Fahrzeuge +50 %'],mechanic:['10 % günstigere Reparaturen','20 % günstigere Reparaturen','30 % günstigere Reparaturen'],seller:['3 % höhere Zahlungsbereitschaft · Anfragen +10 %','6 % höhere Zahlungsbereitschaft · Anfragen +20 %','10 % höhere Zahlungsbereitschaft · Anfragen +30 %']}[r][l];}
 function candidates38(){let week=Math.floor((state.day-1)/7),names=['Klaus Lehmann','Sabine Weber','Thomas Krüger','Miriam Fischer','Uwe Hoffmann','Nina Becker','Frank Schulz','Petra Wagner','Jens Neumann','Lena Braun','Ralf Koch','Anna Wolf','Dirk Klein','Julia Richter','Bernd König'];return Object.keys(roles38).flatMap((r,i)=>grades38.map((g,l)=>({r,l,name:names[(week*7+i*3+l)%names.length]}))).filter(e=>e.l<=maxGrade38());}
 function hire38(r,l){setupStaff38();if(state.staff38[r]||l>maxGrade38())return;let c=candidates38().find(e=>e.r===r&&e.l===l);if(!c)return;state.staff38[r]={name:c.name,level:l,since:state.day};if(r==='appraiser')inspectMarket38();addEvent(c.name+' eingestellt.');render();}
 function fire38(r){let e=state.staff38[r];if(!e)return;modal(`<h2>Mitarbeiter entlassen?</h2><p>${esc(e.name)} verlässt den Betrieb. Bereits angefallene Löhne bleiben fällig.</p><button class="secondary" onclick="closeCard()">Abbrechen</button> <button class="primary" onclick="delete state.staff38['${r}'];closeCard();render()">Entlassen</button>`);}
@@ -1157,7 +1196,41 @@ function award73(b){if(!b||b.remaining>0||state.bankrupt69)return;let old=status
 function showStatus73(){if(!state||building51||state.bankrupt69||state.warning69||state.pendingBill||repActive35||document.getElementById('modalRoot').innerHTML||!state.statusQueue73?.length)return false;let n=state.statusQueue73[0];modal(`<h2>${n===1?'Willkommen im Gebrauchtwagenhandel':'Händlerstatus aufgestiegen!'}</h2><div class="statusScene73"><picture><source media="(max-width:850px)" srcset="${mobileStatusArt[n-1]}"><img src="${statusArt73[n-1]}" alt="${statusTitles73[n-1]}"></picture>${n>1?confetti52():''}</div><div class="statusStars73" style="text-align:center">${Array.from({length:n},(_,i)=>`<span style="--i:${i}">★</span>`).join('')}</div><h3 style="text-align:center">${statusTitles73[n-1]}</h3><p>${statusMessages73[n-1]}</p><button class="primary" onclick="dismissStatus73()">Weiter</button>`);if(n>1)bell();return true;}
 function dismissStatus73(){state.statusQueue73.shift();save();closeCard();if(!showStatus73()){win51();garageCheck39();}}
 const renderOld73=render;render=function(){if(state)status73(state);renderOld73();};
-const garageOld73=garageCheck39;garageCheck39=function(){if(!showStatus73())garageOld73();};
+function branchOfferUnlocked(player){
+  return bestWeeklyRevenue(player)>branchTurnoverThreshold;
+}
+function branchPurchaseAvailable(){
+  return state&&!state.secondBranch&&!state.pendingBill&&!state.bankrupt69&&!state.warning69&&branchOfferUnlocked(state);
+}
+function openBranchOffer(){
+  if(!branchPurchaseAvailable())return;
+  const affordable=state.cash>=branchPurchasePrice;
+  modal(`<h2>Konkurrenz übernehmen</h2>
+    <p>Mit mehr als ${euro(branchTurnoverThreshold)} Wochenumsatz hast du einen Wettbewerber vom Markt verdrängt. Sein Standort steht als zweite Filiale zum Kauf.</p>
+    <p><b>${euro(branchPurchasePrice)} einmalig</b></p>
+    <ul><li>Verkaufsstellplätze verdoppeln sich von ${capacity38()} auf ${capacity38()*2}. Die Kapazität wächst mit deinem Fuhrparkmanager.</li>
+    <li>Ab dem nächsten Geschäftstag kommen täglich ${branchMarketBonus} neue Ankaufangebote hinzu. Damit stehen dir bis zu ${marketDailyLimit(state)+branchMarketBonus} Angebote pro Tag zur Verfügung.</li></ul>
+    ${affordable?'':'<p>Für die Übernahme fehlen dir noch <b>'+euro(branchPurchasePrice-state.cash)+'</b> Liquidität.</p>'}
+    <div class="actions"><button type="button" class="secondary" onclick="closeCard()">Später</button>
+    <button type="button" class="primary" ${affordable?'':'disabled'} onclick="buySecondBranch()">Filiale kaufen</button></div>`);
+}
+function buySecondBranch(){
+  if(!branchPurchaseAvailable()||state.cash<branchPurchasePrice)return;
+  state.cash-=branchPurchasePrice;
+  state.secondBranch=true;
+  addEvent('Zweite Filiale übernommen · '+euro(branchPurchasePrice));
+  closeCard();
+  render();
+  notify('Zweite Filiale eröffnet. Du hast jetzt '+capacity38()+' Verkaufsstellplätze.');
+}
+function showBranchOfferOnce(){
+  if(!branchPurchaseAvailable()||state.branchOfferSeen||building51||ending97||session51?.handoff||repActive35||document.getElementById('modalRoot').innerHTML)return false;
+  openBranchOffer();
+  state.branchOfferSeen=true;
+  save();
+  return true;
+}
+const garageOld73=garageCheck39;garageCheck39=function(){if(!showStatus73()&&!showBranchOfferOnce())garageOld73();};
 
 const renderOld75=render;
 render=function(){renderOld75();if(!state||building51)return;const banner=document.getElementById('careerBanner75'),n=status73(state);if(banner&&banner.dataset.tier!==String(n)){banner.src=statusArt73[n-1];banner.alt=statusTitles73[n-1]+' – '+n+' Sterne';banner.dataset.tier=String(n);banner.classList.add('career75');}};
@@ -1478,6 +1551,21 @@ function openResearch141(i){
  <footer><button class="secondary" onclick="closeCard()">Schließen</button>${budget?card.querySelector('button').outerHTML:''}</footer></article></div>`);
  if(budget)researchUpdate90(i);
 }
+
+const renderBeforeBranch=render;
+render=function(){
+  renderBeforeBranch();
+  if(!state||building51)return;
+  const panel=document.getElementById('branchOverview');
+  const owned=!!state.secondBranch;
+  const available=branchPurchaseAvailable();
+  panel.hidden=!owned&&!available;
+  if(panel.hidden)return;
+  panel.innerHTML=owned
+    ? `<h2>Zweite Filiale geöffnet</h2><p>${capacity38()} Verkaufsstellplätze · bis zu ${marketDailyLimit(state)} Ankaufangebote pro Geschäftstag</p>`
+    : `<h2>Zweite Filiale verfügbar</h2><button type="button" class="primary" onclick="openBranchOffer()">Übernahmeangebot ansehen · ${euro(branchPurchasePrice)}</button>`;
+};
+
 
 lexInit59();
 init();
