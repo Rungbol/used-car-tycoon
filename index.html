@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Used Car Tycoon – Version 1.0.60</title>
+<title>Used Car Tycoon – Version 1.0.61</title>
 <script>const UCT_VERSION=document.title.split(' ').pop();</script>
 <style>
 :root{--bg:#eef1f4;--panel:#fff;--ink:#17212b;--muted:#697785;--line:#dce2e8;--nav:#172635;--accent:#d28a32;--green:#18794e;--red:#b43d3d;--shadow:0 8px 24px rgba(20,35,50,.08)}
@@ -550,6 +550,25 @@ main .content>.page{box-sizing:border-box;padding:12px 16px}
 .receiptPayment{padding-top:5px}
 .receiptPayment .billactions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .receiptPayment p{margin-bottom:0;font-size:.86em}
+</style>
+<style>
+@media(max-width:850px){
+  .trade81 .hero81 .buyDemandTag{
+    box-sizing:border-box;
+    max-width:calc(100% - 8px)!important;
+  }
+  .trade81 .hero81 .buyDemandTag :is(small,strong){
+    display:block;
+    min-width:0;
+    max-width:100%;
+    white-space:normal!important;
+    overflow-wrap:anywhere;
+  }
+  .trade81 .hero81 .buyDemandTag small{
+    text-transform:none;
+    letter-spacing:0!important;
+  }
+}
 </style>
 </head>
 <body>
@@ -1195,7 +1214,7 @@ hero81=function(c,sub){
     ? `<small>Ursprünglich: ${euro(c.ask)}</small>`
     : '';
   return html.replace('<div class="hero83panel">',
-    `<div class="hero83panel car97"><div class="tag97"><small>Verkäuferforderung</small><strong>${euro(current)}</strong>${previous}</div>`);
+    `<div class="hero83panel car97"><div class="tag97 buyDemandTag"><small>Verkäuferforderung</small><strong>${euro(current)}</strong>${previous}</div>`);
 };
 const trade97=trade81;trade81=function(body){trade97(body);let r=document.querySelector('.trade81');if(!r||!['buy','sell'].includes(tradeKind83))return;let ch=r.querySelector('#chance');if(ch)ch.parentElement.hidden=true;let metrics=r.querySelector('.metrics81');if(metrics&&tradeKind83==='buy')metrics.hidden=true;let offer=r.querySelector('.offer97'),bubble=r.querySelector('.partner86 .bubble83');if(offer&&bubble)bubble.after(offer);for(const f of r.querySelectorAll('.fact81'))if(['Verkäuferforderung','Kundenangebot'].includes(f.querySelector('small')?.textContent))f.remove();};
 
